@@ -1,0 +1,13 @@
+[
+ {"name": "Cointelegraph", "url": "https://cointelegraph.com/rss", "kind": "media"},
+ {"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "kind": "media"},
+ {"name": "Decrypt", "url": "https://decrypt.co/feed", "kind": "media"},
+ {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "kind": "media"},
+ {"name": "Crypto Briefing", "url": "https://cryptobriefing.com/feed/", "kind": "media"},
+ {"name": "Blockworks", "url": "https://blockworks.co/feed", "kind": "media"},
+ {"name": "CryptoSlate", "url": "https://cryptoslate.com/feed/", "kind": "media"},
+ {"name": "CoinTurk", "url": "https://en.coin-turk.com/feed/", "kind": "media"},
+ {"name": "Bitcoin.com News", "url": "https://news.bitcoin.com/feed/", "kind": "media"},
+ {"name": "Subtensor releases", "url": "https://github.com/opentensor/subtensor/releases.atom", "kind": "release", "title": "Subtensor {title} released"},
+ {"name": "Bittensor SDK releases", "url": "https://github.com/opentensor/bittensor/releases.atom", "kind": "release", "title": "Bittensor SDK {title} released"}
+]

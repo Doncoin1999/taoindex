@@ -202,6 +202,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .cat{font-weight:700;color:var(--acc)}
 .item h3{font-size:19px;margin:6px 0 4px;font-weight:700}
 .item h3 a{text-decoration:none}.item h3 a:hover{text-decoration:underline}
+.also{font-size:13px;color:var(--muted);margin:4px 0 0}.also a{color:var(--ink)}
 .item p{margin:0}
 .sns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .sn{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:700;padding:0 11px;border-radius:8px;background:var(--accsoft);text-decoration:none}
@@ -210,7 +211,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <div class="shead"><div><h2 id="h-news">Latest news</h2><p>Protocol changes, subnet launches, market moves and research, with a short summary of each.</p></div><span id="updated"></span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter news"></div>
 <ul class="feed" id="feed"></ul>
-<p class="note">Sample feed. Headlines and summaries are written for the prototype; each one links to the real source article.</p>
+<p class="note" id="n-note">Sample feed. Headlines and summaries are written for the prototype; each one links to the real source article.</p>
 </div></div>
 </section>
 
@@ -453,7 +454,7 @@ const zone=v=>ZONES.find(z=>v<=z[0]);
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const gen=new Date(D.generated);
 const hhmm=d=>String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");
-const day=iso=>{const d=new Date(iso+"T12:00:00Z");return iso===D.generated.slice(0,10)?"Today":MON[d.getUTCMonth()]+" "+d.getUTCDate()};
+const day=iso=>{const d=new Date(iso+"T12:00:00Z");return iso===new Date().toISOString().slice(0,10)?"Today":MON[d.getUTCMonth()]+" "+d.getUTCDate()};
 const diff=n=>n>0?"up "+n:n<0?"down "+(-n):"unchanged";
 const snName=id=>{const r=REV&&REV.subnets.find(s=>s.netuid===id);const n=r?r.name:D.names[id];return n?"SN"+id+" "+n:"SN"+id};
 
@@ -573,16 +574,33 @@ renderX();
 }catch(e){}
 }
 
-const CATS=["All","Protocol","Subnets","Markets","Research"];
+const CATS=["All","Protocol","Subnets","Markets","Ecosystem","Research"];
 let cat="All";
 function renderChips(){$("#chips").innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")}
 const AD=`<li class="ad" aria-label="Advertisement placeholder"><span><b>Sponsored</b>Reserved ad slot, shown once ads are switched on</span></li>`;
-const itemHTML=f=>`<li class="item"><div class="imeta"><span class="cat">${esc(f.cat)}</span><span>${esc(f.src)}</span><span>${esc(f.approx||day(f.date))}</span></div><h3><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a></h3><p>${esc(f.sum)}</p>${f.sn.length?`<div class="sns">${f.sn.map(n=>`<a class="sn" href="${REV&&REV.subnets.some(s=>s.netuid===n)?"#rev-sn"+n:"#taorevenues"}">${esc(snName(n))}</a>`).join("")}</div>`:""}</li>`;
+const when=f=>f.approx||(f.at&&Date.now()-Date.parse(f.at)<864e5?agoOf(f.at)+" ago":day(f.date));
+const alsoHTML=f=>f.also&&f.also.length?`<p class="also">Also reported by ${f.also.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.src)}</a>`).join(", ")}</p>`:"";
+const itemHTML=f=>`<li class="item"><div class="imeta"><span class="cat">${esc(f.cat)}</span><span>${esc(f.src)}</span><span>${esc(when(f))}</span></div><h3><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a></h3>${f.sum?`<p>${esc(f.sum)}</p>`:""}${alsoHTML(f)}${f.sn.length?`<div class="sns">${f.sn.map(n=>`<a class="sn" href="${REV&&REV.subnets.some(s=>s.netuid===n)?"#rev-sn"+n:"#taorevenues"}">${esc(snName(n))}</a>`).join("")}</div>`:""}</li>`;
 function renderFeed(){
 let items=D.feed.slice().sort((a,b)=>b.date.localeCompare(a.date));
 if(cat!=="All")items=items.filter(f=>f.cat===cat);
 if(!items.length){$("#feed").innerHTML=`<li class="empty">No ${esc(cat.toLowerCase())} stories right now.</li>`;return}
 $("#feed").innerHTML=items.map((f,i)=>(i===5?AD:"")+itemHTML(f)).join("");
+}
+
+async function loadNews(){
+try{
+const r=await fetch("data/news.json",{cache:"no-store"});if(!r.ok)return;
+const j=await r.json();
+if(!j||!Array.isArray(j.items))return;
+const items=j.items.filter(it=>it&&typeof it.title==="string"&&safeUrl(it.url)&&!isNaN(Date.parse(it.date))).map(it=>({
+at:it.date,date:String(it.date).slice(0,10),cat:CATS.includes(it.cat)?it.cat:"Ecosystem",src:String(it.src||""),url:safeUrl(it.url),title:it.title,sum:String(it.sum||""),
+sn:Array.isArray(it.sn)?it.sn.filter(n=>Number.isInteger(n)):[],also:Array.isArray(it.also)?it.also.filter(a=>a&&safeUrl(a.url)).map(a=>({src:String(a.src||""),url:safeUrl(a.url)})):[]}));
+if(!items.length)return;
+D.feed=items;renderFeed();
+const ok=(j.sources||[]).filter(x=>x&&x.ok).length;
+$("#n-note").textContent=`Headlines from ${ok||"several"} crypto news sites and the Bittensor code releases, checked every two hours. Each story opens on the publisher's site; the excerpt is from the publisher's own feed.`;
+}catch(e){}
 }
 
 // ---------- TAOrevenues ----------
@@ -751,7 +769,7 @@ $("#schema").textContent=JSON.stringify({generated:D.generated,index:{method:"v2
 setActive("index");
 if(LOCAL)renderIndex();renderX();renderChips();renderFeed();renderRevenue();renderCal();
 setInterval(tick,30000);
-loadIndex();loadLive();loadRevenue();loadCalendar();
+loadIndex();loadLive();loadRevenue();loadCalendar();loadNews();
 }
 </script>
 </body>
