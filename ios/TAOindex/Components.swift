@@ -127,6 +127,7 @@ extension View {
     /// The navy bar from taoindex.app, with white title text.
     func brandBar() -> some View {
         self
+            .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.band, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
