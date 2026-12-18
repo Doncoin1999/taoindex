@@ -2,8 +2,9 @@
 """Collect Bittensor news for the app's news feed and write site/data/news.json.
 
 Each run (every two hours on GitHub Actions):
-  1. reads the sources listed in data/news_sources.json: GDELT's free news search, the Bittensor
-     tag feed of CryptoSlate, general crypto feeds, and the release pages of the Bittensor code,
+  1. reads the sources listed in data/news_sources.json: stories picked by the weekly check
+     (data/news_manual.json), Bittensor tag feeds, general crypto feeds filtered for Bittensor,
+     and the release pages of the Bittensor code,
   2. keeps every story from a Bittensor tag feed, stories that mention Bittensor from general
      feeds, and every code release; price-prediction pieces are left out,
   3. sorts each story into Protocol, Subnets, Markets, Research or Ecosystem and tags the subnets
@@ -44,7 +45,7 @@ OUTPUT_FILE = ROOT / _get("NEWS_OUTPUT_FILE", "site/data/news.json")
 REVENUE_FILE = ROOT / "data/revenue_observations.csv"
 KEEP_DAYS = _get("NEWS_KEEP_DAYS", 45)
 MAX_ITEMS = _get("NEWS_MAX_ITEMS", 80)
-MAX_AGE_NEW_DAYS = _get("NEWS_MAX_AGE_NEW_DAYS", 30)   # older stories found for the first time are skipped
+MAX_AGE_NEW_DAYS = _get("NEWS_MAX_AGE_NEW_DAYS", 45)   # older stories found for the first time are skipped
 TIMEOUT = _get("NEWS_TIMEOUT_SECONDS", 20)
 GDELT_WAIT = _get("NEWS_GDELT_WAIT_SECONDS", 10.0)
 UA = "taoindex-bot/1.0 (+https://taoindex.app; https://github.com/Doncoin1999/taoindex)"
@@ -127,7 +128,35 @@ def read_gdelt(session, src: dict, now: datetime, names: dict[int, str]) -> list
     return out
 
 
+def read_manual(src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
+    """Stories added by hand or by the weekly agent: the publisher's own headline, its name,
+    the date and the link. No excerpt."""
+    path = Path(src["url"]) if Path(src["url"]).is_absolute() else ROOT / src["url"]
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        url, title, source = str(r.get("url", "")).strip(), news.clean(str(r.get("title", ""))), news.clean(str(r.get("src", "")))
+        try:
+            when = datetime.fromisoformat(str(r.get("date", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        if not url.startswith("https://") or not title or not source or (now - when).days > MAX_AGE_NEW_DAYS:
+            continue
+        cat = r.get("cat") if r.get("cat") in ("Protocol", "Subnets", "Markets", "Ecosystem", "Research") else news.category(title, "")
+        out.append({"id": news.item_id(url), "date": news.iso(min(when, now)), "cat": cat, "src": source, "url": url,
+                    "title": title, "sum": "", "sn": news.subnet_tags(title, names), "kind": "manual"})
+    log(f"  {src['name']}: {len(rows) if isinstance(rows, list) else 0} listed")
+    return out
+
+
 def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
+    if src.get("kind") == "manual":
+        return read_manual(src, now, names)
     if src.get("kind") == "gdelt":
         return read_gdelt(session, src, now, names)
     r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA, "Accept": "*/*"})

@@ -52,7 +52,7 @@ MEDIA_A = rss([
      "The serverless inference subnet SN64 grew fast.", NOW - timedelta(hours=3)),
     ("Bitcoin slides below $80,000", "https://a.example/btc", "Markets fall across the board.", NOW - timedelta(hours=5)),
     ("TAO price jumps 12% as staking ETF filing lands", "https://a.example/tao-etf", "A fund files for a staked product.", NOW - timedelta(hours=8)),
-    ("Ancient story about Bittensor", "https://a.example/old", "Old news.", NOW - timedelta(days=40)),
+    ("Ancient story about Bittensor", "https://a.example/old", "Old news.", NOW - timedelta(days=50)),
 ])
 MEDIA_B = rss([
     ("Chutes subnet on Bittensor passes $1M monthly revenue", "https://b.example/chutes",
@@ -108,6 +108,18 @@ class Gdelt(unittest.TestCase):
                 return R()
         got = fetch_news.read_gdelt(S(), {"url": "https://api.gdeltproject.org/x"}, NOW, {})
         self.assertEqual([(g["src"], g["title"]) for g in got], [("CoinDesk", "Bittensor jumps as staking opens")])
+
+
+class Manual(unittest.TestCase):
+    def test_manual_stories(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "manual.json"
+            f.write_text(json.dumps([
+                {"title": "Bittensor opens its paid tier to 48 subnets", "src": "Own Your Mind", "url": "https://example.org/a", "date": "2026-12-10"},
+                {"title": "No link", "src": "X", "url": "http://example.org/b", "date": "2026-12-10"},
+                {"title": "Too old", "src": "X", "url": "https://example.org/c", "date": "2026-09-01"}]))
+            got = fetch_news.read_manual({"name": "Picked", "url": str(f)}, NOW, {})
+            self.assertEqual([(g["title"], g["cat"], g["sum"]) for g in got], [("Bittensor opens its paid tier to 48 subnets", "Subnets", "")])
 
 
 class EndToEnd(unittest.TestCase):
