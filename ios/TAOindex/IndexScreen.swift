@@ -15,6 +15,7 @@ struct IndexScreen: View {
                             VStack(alignment: .leading, spacing: 16) {
                                 HistoryCard(points: d.history)
                                 GroupsCard(data: d)
+                                SponsorSlot(placement: "index")
                                 DriversCard(data: d, link: $link)
                                     .id("drivers")
                                 ZonesCard()

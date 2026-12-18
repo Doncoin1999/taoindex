@@ -57,6 +57,11 @@ shot 5-revenue -tab revenue
 shot 6-widgets -widgets YES
 shot 7-more -tab more
 
+mkdir -p "$OUT/checks"
+shot checks/sponsor-index -tab index -anchor drivers -previewSponsor YES
+shot checks/sponsor-news -tab news -previewSponsor YES
+shot checks/update-required -previewUpdate YES
+
 xcrun simctl ui "$UDID" appearance dark
 shot 8-index-dark -tab index
 xcrun simctl ui "$UDID" appearance light

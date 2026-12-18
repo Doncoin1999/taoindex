@@ -47,9 +47,16 @@ struct NewsScreen: View {
                         .listRowBackground(Theme.bg)
                         .listRowInsets(EdgeInsets())
                 } else {
-                    ForEach(shown) { item in
+                    ForEach(Array(shown.enumerated()), id: \.element.id) { i, item in
                         NewsRow(item: item, open: { link = $0 })
                             .listRowBackground(Theme.panel)
+                        if i == 2 {
+                            ForEach(store.config?.sponsors(for: "news") ?? []) { s in
+                                SponsorCard(sponsor: s, open: { link = $0 })
+                                    .listRowBackground(Theme.bg)
+                                    .listRowSeparator(.hidden)
+                            }
+                        }
                     }
                 }
             }

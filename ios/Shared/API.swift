@@ -1,7 +1,7 @@
 import Foundation
 
 enum Feed: String, CaseIterable {
-    case index, news, xTop = "x_top", revenue, calendar
+    case index, news, xTop = "x_top", revenue, calendar, app
 
     var url: URL { URL(string: "https://taoindex.app/data/\(rawValue).json")! }
 }

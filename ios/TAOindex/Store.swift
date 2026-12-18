@@ -8,6 +8,7 @@ final class Store: ObservableObject {
     @Published var xTop: XTop?
     @Published var revenue: RevenueData?
     @Published var calendar: CalendarData?
+    @Published var config: AppConfig?
     @Published var failed: Set<Feed> = []
     @Published var loading = false
 
@@ -19,6 +20,7 @@ final class Store: ObservableObject {
         xTop = API.cached(.xTop, as: XTop.self)
         revenue = API.cached(.revenue, as: RevenueData.self)
         calendar = API.cached(.calendar, as: CalendarData.self)
+        config = API.cached(.app, as: AppConfig.self)
     }
 
     /// Downloads all files again. Without force, skips if the last refresh was under five minutes ago.
@@ -33,7 +35,8 @@ final class Store: ObservableObject {
         async let x = try? API.fetch(.xTop, as: XTop.self)
         async let r = try? API.fetch(.revenue, as: RevenueData.self)
         async let c = try? API.fetch(.calendar, as: CalendarData.self)
-        let (newIndex, newNews, newX, newRevenue, newCalendar) = await (i, n, x, r, c)
+        async let a = try? API.fetch(.app, as: AppConfig.self)
+        let (newIndex, newNews, newX, newRevenue, newCalendar, newConfig) = await (i, n, x, r, c, a)
 
         var bad = Set<Feed>()
         if let v = newIndex {
@@ -46,6 +49,14 @@ final class Store: ObservableObject {
         if let v = newX { if v != xTop { xTop = v } } else { bad.insert(.xTop) }
         if let v = newRevenue { if v != revenue { revenue = v } } else { bad.insert(.revenue) }
         if let v = newCalendar { if v != calendar { calendar = v } } else { bad.insert(.calendar) }
+        if let v = newConfig, v != config { config = v }
+        // Screenshot check only: "-previewSponsor YES" shows a sample sponsor in every slot.
+        if UserDefaults.standard.bool(forKey: "previewSponsor") {
+            config = AppConfig(minVersion: nil, updateMessage: nil, storeUrl: nil, ads: true, sponsors: ["index", "news", "revenue"].map {
+                Sponsor(id: "sample-\($0)", placement: $0, name: "Example Labs", title: "Sample sponsor slot",
+                        text: "This is how a sponsor looks in the app.", url: "https://taoindex.app", cta: "Visit site", from: nil, until: nil)
+            })
+        }
         failed = bad
         lastRefresh = Date()
     }

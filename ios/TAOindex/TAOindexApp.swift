@@ -42,9 +42,16 @@ struct ContentView: View {
     @State private var tab = AppTab(rawValue: UserDefaults.standard.string(forKey: "tab") ?? "") ?? .index
     private let widgetPreview = UserDefaults.standard.bool(forKey: "widgets")
 
+    private var mustUpdate: Bool {
+        store.config?.requiresUpdate(current: AppConfig.currentVersion) == true
+            || UserDefaults.standard.bool(forKey: "previewUpdate")
+    }
+
     var body: some View {
         Group {
-            if widgetPreview {
+            if mustUpdate {
+                UpdateRequiredScreen(config: store.config)
+            } else if widgetPreview {
                 WidgetsPreviewScreen()
             } else {
                 TabView(selection: $tab) {

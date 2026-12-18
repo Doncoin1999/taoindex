@@ -16,6 +16,7 @@ struct RevenueScreen: View {
                         TotalCard(data: r)
                         RevenueChartCard(data: r)
                         ForecastCard(data: r)
+                        SponsorSlot(placement: "revenue")
                         SubnetsCard(data: r, link: $link)
                         if let cats = r.categories, !cats.isEmpty { CategoriesCard(categories: cats) }
                         HowCard()
