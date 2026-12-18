@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-18T13:03:40Z",
+ "generated": "2026-12-18T13:13:15Z",
  "sources": [
   {
-   "source": "GDELT news search",
-   "ok": false,
-   "error": "HTTP 429"
+   "source": "Picked by the weekly check",
+   "ok": true,
+   "stories": 0
   },
   {
    "source": "CryptoSlate",
@@ -12,9 +12,24 @@
    "stories": 1
   },
   {
+   "source": "Blockonomi",
+   "ok": true,
+   "stories": 1
+  },
+  {
    "source": "Own Your Mind",
    "ok": true,
    "stories": 1
+  },
+  {
+   "source": "Crypto Briefing",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Cointelegraph",
+   "ok": true,
+   "stories": 0
   },
   {
    "source": "CoinDesk",
@@ -32,7 +47,12 @@
    "stories": 0
   },
   {
-   "source": "Blockworks",
+   "source": "Bitcoin.com News",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "CoinTurk",
    "ok": true,
    "stories": 0
   },
@@ -101,6 +121,19 @@
    "title": "Bittensor opened its paid tier to 48 subnets",
    "sum": "Bittensor raised the bar that decides which subnets earn emissions on 23 November, from the top 32 to the top 48. Sixteen more subnets now sit at or above it, where the gate lets…",
    "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "ac2dbe41cae15796",
+   "date": "2026-11-13T10:22:10Z",
+   "cat": "Subnets",
+   "src": "Blockonomi",
+   "url": "https://blockonomi.com/bittensor-subnets-hit-34-6m-annualized-revenue-from-real-customers/",
+   "title": "Bittensor Subnets Hit $34.6M Annualized Revenue From Real Customers",
+   "sum": "TLDR: Lium, Subnet 51, recorded $2.70M in GPU spend from 2,394 billed customers over the latest 31 days. The $34.6M annualized run rate is based on the last seven days of spending…",
+   "sn": [
+    51
+   ],
    "kind": "media"
   }
  ]
