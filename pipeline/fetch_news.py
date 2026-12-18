@@ -2,8 +2,8 @@
 """Collect Bittensor news for the app's news feed and write site/data/news.json.
 
 Each run (every two hours on GitHub Actions):
-  1. reads the RSS and Atom feeds listed in data/news_sources.json: the Bittensor tag pages of
-     crypto news sites, general crypto feeds, and the release pages of the Bittensor code,
+  1. reads the sources listed in data/news_sources.json: GDELT's free news search, the Bittensor
+     tag feed of CryptoSlate, general crypto feeds, and the release pages of the Bittensor code,
   2. keeps every story from a Bittensor tag feed, stories that mention Bittensor from general
      feeds, and every code release; price-prediction pieces are left out,
   3. sorts each story into Protocol, Subnets, Markets, Research or Ecosystem and tags the subnets
@@ -76,7 +76,54 @@ def entry_time(e) -> datetime | None:
     return None
 
 
+# Publisher names for the web addresses GDELT returns.
+OUTLETS = {"cointelegraph.com": "Cointelegraph", "coindesk.com": "CoinDesk", "decrypt.co": "Decrypt",
+           "theblock.co": "The Block", "blockworks.co": "Blockworks", "cryptoslate.com": "CryptoSlate",
+           "cryptobriefing.com": "Crypto Briefing", "coin-turk.com": "CoinTurk", "news.bitcoin.com": "Bitcoin.com News",
+           "crypto.news": "crypto.news", "ambcrypto.com": "AMBCrypto", "coingape.com": "CoinGape",
+           "beincrypto.com": "BeInCrypto", "u.today": "U.Today", "forbes.com": "Forbes", "bloomberg.com": "Bloomberg",
+           "reuters.com": "Reuters", "fortune.com": "Fortune", "techcrunch.com": "TechCrunch", "wired.com": "Wired",
+           "thedefiant.io": "The Defiant", "coinmarketcap.com": "CoinMarketCap", "benzinga.com": "Benzinga",
+           "yahoo.com": "Yahoo Finance", "investing.com": "Investing.com", "fxstreet.com": "FXStreet"}
+
+
+def outlet(domain: str) -> str:
+    d = (domain or "").lower().removeprefix("www.")
+    for k, v in OUTLETS.items():
+        if d == k or d.endswith("." + k):
+            return v
+    return d
+
+
+def read_gdelt(session, src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
+    """GDELT's free news search: headline, address and date, no excerpt."""
+    r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA})
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    try:
+        data = r.json()
+    except ValueError as e:
+        raise RuntimeError("not JSON (GDELT asks for at most one request every 5 seconds)") from e
+    out = []
+    for a in data.get("articles") or []:
+        url, title = (a.get("url") or "").strip(), news.clean(a.get("title", ""))
+        if not url.startswith("https://") or not title or news.skip(title) or not news.is_relevant(title, ""):
+            continue
+        try:
+            when = datetime.strptime(a.get("seendate", ""), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if (now - when).days > MAX_AGE_NEW_DAYS:
+            continue
+        out.append({"id": news.item_id(url), "date": news.iso(min(when, now)), "cat": news.category(title, ""),
+                    "src": outlet(a.get("domain", "")), "url": url, "title": title, "sum": "",
+                    "sn": news.subnet_tags(title, names), "kind": "media"})
+    return out
+
+
 def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
+    if src.get("kind") == "gdelt":
+        return read_gdelt(session, src, now, names)
     r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5"})
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")

@@ -94,6 +94,22 @@ class Pure(unittest.TestCase):
         self.assertEqual(news.canonical_url("https://A.example/x/?utm_source=t&id=2#top"), "https://a.example/x?id=2")
 
 
+class Gdelt(unittest.TestCase):
+    def test_articles_are_read(self):
+        class R:
+            status_code = 200
+            def json(self):
+                return {"articles": [
+                    {"url": "https://www.coindesk.com/a", "title": "Bittensor jumps as staking opens", "seendate": "20261218T100000Z", "domain": "coindesk.com"},
+                    {"url": "https://example.org/b", "title": "AI stocks rise", "seendate": "20261218T100000Z", "domain": "example.org"},
+                    {"url": "http://insecure.example/c", "title": "Bittensor news", "seendate": "20261218T100000Z", "domain": "insecure.example"}]}
+        class S:
+            def get(self, url, **kw):
+                return R()
+        got = fetch_news.read_gdelt(S(), {"url": "https://api.gdeltproject.org/x"}, NOW, {})
+        self.assertEqual([(g["src"], g["title"]) for g in got], [("CoinDesk", "Bittensor jumps as staking opens")])
+
+
 class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
