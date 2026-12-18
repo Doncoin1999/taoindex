@@ -8,23 +8,41 @@ This repository holds the web app (`site/`, an installable web app with icons an
 the data jobs that keep it up to date: one finds the four most-viewed Bittensor posts on X, the
 other works out subnet revenue for TAOrevenues.
 
-## TAOindex method (v2, draft)
+## TAOindex method (v2)
 
-Ten inputs in four groups. Inputs that are already fear-and-greed scores are used as they are;
-the rest are scored 0–100 against their own last 365 days (percentile), then weighted.
+Ten inputs in four groups. Inputs that are already on a 0–100 scale are used as they are; the
+rest are scored 0–100 by where today's reading sits among their own last 365 days (percentile),
+then weighted. Settings are in `pipeline/index_config.py`.
 
-| Group | Input | Weight | Free source |
+| Group | Input | Weight | Free source (no key) |
 |---|---|---|---|
-| Crypto climate (35%) | Crypto Fear & Greed | 20% | Alternative.me API (`api.alternative.me/fng/`), credit shown next to the value |
-| | Risk-on or risk-off | 15% | VIX (Cboe), BTC DVOL (Deribit public API), stablecoin share of crypto market cap (CoinGecko) |
-| TAO market (30%) | TAO momentum | 12% | TAO price vs 30/90-day averages |
-| | TAO against Bitcoin | 8% | TAO/BTC over 30 days |
-| | Derivatives | 10% | Funding rates and open interest on TAO perpetuals |
-| Bittensor network (25%) | Risk appetite | 10% | Stake in subnet tokens vs root (chain) |
-| | Capital flow | 10% | Net TAO staked into subnets, 7 days (chain) |
-| | Subnet breadth | 5% | Share of subnets with rising prices (chain) |
-| Social (10%) | Mood on X | 7% | AI-scored posts from the X job |
-| | Attention | 3% | Wikipedia page views |
+| Crypto climate (35%) | Crypto Fear & Greed | 20% | Alternative.me (`api.alternative.me/fng/`), used as it is; credit shown next to the value |
+| | Risk-on or risk-off | 15% | VIX (Cboe daily CSV) and BTC DVOL (Deribit public API), each turned around: high volatility = fear |
+| TAO market (30%) | TAO momentum | 12% | TAO price against its 30- and 90-day averages (CoinGecko) |
+| | TAO against Bitcoin | 8% | TAO/BTC change over 30 days (CoinGecko) |
+| | Derivatives | 10% | Funding rate on the TAO perpetual at Hyperliquid, 7-day average |
+| Bittensor network (25%) | Risk appetite | 10% | Share of staked TAO in subnet tokens rather than root (TaoMarketCap `analytics/chain`) |
+| | Capital flow | 10% | Change in TAO held by subnet pools over 7 days (TaoMarketCap) |
+| | Subnet breadth | 5% | Share of active subnets whose price rose over 7 days (TaoMarketCap `subnets/table`), used as it is |
+| Social (10%) | Mood on X | 7% | Bullish against bearish words in the day's posts from the X job, weighted by views (`pipeline/mood.py`) |
+| | Attention | 3% | TAO trading volume, 7-day average (CoinGecko) |
+
+## How the TAOindex job works
+
+Every day at 00:20 UTC, after the crypto Fear & Greed index has updated, GitHub Actions runs
+`pipeline/fetch_index.py`. It costs nothing. It:
+
+1. Fetches a year of readings from the sources above and adds them to `data/index_inputs.csv`.
+   If a source is down, the stored readings are used, as long as they are at most 4 days old.
+2. Scores each input and works out the weighted average.
+3. Gives an input with less than 60 days of history less weight, and one with under 14 days none
+   yet. Subnet breadth and mood on X have no free history, so they build it up from the first day.
+   The other inputs count fully from day one.
+4. Saves the day's value in `data/index_history.csv`. Published days are never changed. Missing
+   days in the last 90 are filled in once from the stored readings and marked `backfilled`.
+5. Writes `site/data/index.json`, which the app reads.
+
+Run it by hand under **Actions → Update TAOindex → Run workflow**.
 
 ## How the X job works
 
@@ -141,6 +159,10 @@ The numbers are set in `pipeline/revenue_config.py`.
 
 Each change is an ordinary commit, so `git log` shows who changed what and when. Events more than
 three days old are hidden by the app.
+
+The jobs write these files themselves; there is no need to edit them:
+`data/index_inputs.csv`, `data/index_history.csv`, `data/x_mood.csv`, `data/gamma_snapshots.csv`
+and everything in `site/data/` except `calendar.json`.
 
 ## Setup (about 15 minutes)
 
