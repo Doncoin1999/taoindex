@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T19:13:02Z",
+ "generated": "2026-12-18T23:51:04Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -24,12 +24,12 @@
   {
    "source": "Crypto Briefing",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Cointelegraph",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "CoinDesk",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 1
+   "stories": 2
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,56 @@
   }
  ],
  "items": [
+  {
+   "id": "d9c8bc2e7ee5503d",
+   "date": "2026-12-18T22:10:44Z",
+   "cat": "Protocol",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-adopts-nists-post-quantum-signatures-unveils-fast-legacy-shutdown-option/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-adopts-nists-post-quantum-signatures-unveils-fast-legacy-shutdown-option",
+   "title": "Bittensor adopts NIST’s post-quantum signatures, unveils fast legacy shutdown option",
+   "sum": "🚨 Bittensor activated quantum-resistant signatures and rapid emergency shutdown for legacy keys. ⚡ TAO users can upgrade to secure keys without moving wallets, while Binance…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "99d8b356a0dfc1d6",
+   "date": "2026-12-18T21:33:38Z",
+   "cat": "Protocol",
+   "src": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/bittensor-adds-quantum-resistant-signatures-emergency-kill-switch/",
+   "title": "Bittensor adds quantum-resistant signatures, emergency kill switch",
+   "sum": "Read this story on Crypto Briefing . Summaries, ticker tags and the full news feed are in the Crypto Briefing News API, with a free key: cryptobriefing.com/api",
+   "sn": [],
+   "kind": "media",
+   "also": [
+    {
+     "src": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    }
+   ]
+  },
+  {
+   "id": "ac3417d85707d131",
+   "date": "2026-12-18T20:42:22Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v600",
+   "title": "Subtensor Runtime 600 released",
+   "sum": "What's Changed Release 600: Scale flow gate ranking by square-root pool reserve by @unarbos in #3511 Full Changelog : v509...v600",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "214c815514fda5c2",
+   "date": "2026-12-18T20:10:12Z",
+   "cat": "Protocol",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-expands-quantum-resistance-adds-ml-dsa-security-to-consensus/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-expands-quantum-resistance-adds-ml-dsa-security-to-consensus",
+   "title": "Bittensor expands quantum-resistance, adds ML-DSA security to consensus",
+   "sum": "🧑‍💻 Bittensor locks in post-quantum security for network consensus. 📈 $TAO climbs above $164 after the upgrade, still well below its previous peak. 🔒 Old wallets remain usable…",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "51d547c4126b2a94",
    "date": "2026-12-18T16:03:54Z",
@@ -109,17 +159,6 @@
    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v508",
    "title": "Subtensor Runtime 508 released",
    "sum": "What's Changed fix(basket): keep sell-cap live alpha in step with fund holdings by @UnArbosFour in #3492 sdk: pin nonce and mortal era when preparing offline ML-DSA requests by…",
-   "sn": [],
-   "kind": "release"
-  },
-  {
-   "id": "755e9c3658b3f78a",
-   "date": "2026-12-15T23:34:53Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v507",
-   "title": "Subtensor Runtime 507 released",
-   "sum": "Runtime 507, built from c105acb and finalized on mainnet from block 9730747.",
    "sn": [],
    "kind": "release"
   },
