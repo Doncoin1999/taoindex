@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 *.tmp
 .env
+ios/build/
+ios/build-device/
+ios/*.log
+ios/**/xcuserdata/
+ios/**/*.xcuserstate

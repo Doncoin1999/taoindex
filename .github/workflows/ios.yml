@@ -1,0 +1,86 @@
+name: iOS app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '!ios/TAOindex.xcodeproj/**'
+      - '!ios/screenshots/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: 'Take App Store screenshots and save them in ios/screenshots'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode on the runner
+        run: |
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Generate the Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build for the iPhone simulator
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project TAOindex.xcodeproj -scheme TAOindex -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > sim-build.log 2>&1 \
+            || { grep -E "error:|warning:.*(deprecated|will never)" sim-build.log | sort -u | head -80; tail -40 sim-build.log; exit 1; }
+          grep -E "warning:" sim-build.log | grep -v "appintentsmetadataprocessor" | sort -u | head -40 || true
+          echo "Simulator build OK"
+
+      - name: Build for iPhone (release, unsigned)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project TAOindex.xcodeproj -scheme TAOindex -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO build > device-build.log 2>&1 \
+            || { grep -E "error:" device-build.log | sort -u | head -80; tail -40 device-build.log; exit 1; }
+          echo "Device build OK"
+
+      - name: Take App Store screenshots
+        if: github.event_name == 'workflow_dispatch' && inputs.screenshots
+        run: |
+          rm -rf ios/screenshots
+          ios/scripts/screenshots.sh ios/build/Build/Products/Debug-iphonesimulator/TAOindex.app ios/screenshots
+          ls -la ios/screenshots
+
+      - name: Save the Xcode project and screenshots
+        run: |
+          git config user.name "taoindex-bot"
+          git config user.email "taoindex-bot@users.noreply.github.com"
+          git add ios/TAOindex.xcodeproj
+          [ -d ios/screenshots ] && git add ios/screenshots
+          if git diff --cached --quiet; then
+            echo "Nothing new to save"
+          else
+            git commit -m "iOS: generated Xcode project and screenshots"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi

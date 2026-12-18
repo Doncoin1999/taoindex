@@ -1,0 +1,52 @@
+# XcodeGen spec for the TAOindex iPhone app.
+# The GitHub workflow .github/workflows/ios.yml turns this into TAOindex.xcodeproj
+# and commits it, so you only need Xcode to open and archive the app.
+name: TAOindex
+options:
+  bundleIdPrefix: app.taoindex
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_EMIT_LOC_STRINGS: NO
+targets:
+  TAOindex:
+    type: application
+    platform: iOS
+    sources:
+      - path: TAOindex
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: TAOindex
+        PRODUCT_BUNDLE_IDENTIFIER: app.taoindex.TAOindex
+        INFOPLIST_FILE: TAOindex/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: TAOindexWidget
+    scheme: {}
+  TAOindexWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TAOindexWidget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: TAOindexWidget
+        PRODUCT_BUNDLE_IDENTIFIER: app.taoindex.TAOindex.widget
+        INFOPLIST_FILE: TAOindexWidget/Info.plist
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
+
