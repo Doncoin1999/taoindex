@@ -1,11 +1,123 @@
 [
- {"name": "GDELT news search", "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(bittensor%20OR%20subtensor)%20sourcelang:english&mode=artlist&format=json&maxrecords=75&timespan=30d&sort=datedesc", "kind": "gdelt"},
- {"name": "CryptoSlate", "url": "https://cryptoslate.com/tag/bittensor/feed/", "kind": "media", "filter": false},
- {"name": "Own Your Mind", "url": "https://buttondown.com/ownyourmind/rss", "kind": "media"},
- {"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "kind": "media"},
- {"name": "Decrypt", "url": "https://decrypt.co/feed", "kind": "media"},
- {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "kind": "media"},
- {"name": "Blockworks", "url": "https://blockworks.co/feed", "kind": "media"},
- {"name": "Subtensor releases", "url": "https://github.com/opentensor/subtensor/releases.atom", "kind": "release", "title": "Subtensor {title} released"},
- {"name": "Bittensor SDK releases", "url": "https://github.com/opentensor/bittensor/releases.atom", "kind": "release", "title": "Bittensor SDK {title} released"}
+ {
+  "name": "CryptoSlate",
+  "url": "https://cryptoslate.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "CryptoPotato",
+  "url": "https://cryptopotato.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "NewsBTC",
+  "url": "https://www.newsbtc.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Bitcoinist",
+  "url": "https://bitcoinist.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "ZyCrypto",
+  "url": "https://zycrypto.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "CoinCentral",
+  "url": "https://coincentral.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Cryptopolitan",
+  "url": "https://www.cryptopolitan.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "The Crypto Basic",
+  "url": "https://thecryptobasic.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Coinspeaker",
+  "url": "https://www.coinspeaker.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Blockonomi",
+  "url": "https://blockonomi.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "CoinCodex",
+  "url": "https://coincodex.com/tag/bittensor/feed/",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Bittensor blog",
+  "url": "https://blog.bittensor.com/feed",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Opentensor on Medium",
+  "url": "https://medium.com/feed/@opentensor",
+  "kind": "media",
+  "filter": false
+ },
+ {
+  "name": "Cointelegraph AI",
+  "url": "https://cointelegraph.com/rss/tag/ai",
+  "kind": "media",
+  "filter": true
+ },
+ {
+  "name": "Own Your Mind",
+  "url": "https://buttondown.com/ownyourmind/rss",
+  "kind": "media"
+ },
+ {
+  "name": "CoinDesk",
+  "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  "kind": "media"
+ },
+ {
+  "name": "Decrypt",
+  "url": "https://decrypt.co/feed",
+  "kind": "media"
+ },
+ {
+  "name": "The Block",
+  "url": "https://www.theblock.co/rss.xml",
+  "kind": "media"
+ },
+ {
+  "name": "Blockworks",
+  "url": "https://blockworks.co/feed",
+  "kind": "media"
+ },
+ {
+  "name": "Subtensor releases",
+  "url": "https://github.com/opentensor/subtensor/releases.atom",
+  "kind": "release",
+  "title": "Subtensor {title} released"
+ },
+ {
+  "name": "Bittensor SDK releases",
+  "url": "https://github.com/opentensor/bittensor/releases.atom",
+  "kind": "release",
+  "title": "Bittensor SDK {title} released"
+ }
 ]
