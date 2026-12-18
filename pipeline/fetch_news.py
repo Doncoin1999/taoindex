@@ -130,7 +130,7 @@ def read_gdelt(session, src: dict, now: datetime, names: dict[int, str]) -> list
 def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
     if src.get("kind") == "gdelt":
         return read_gdelt(session, src, now, names)
-    r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5"})
+    r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA, "Accept": "*/*"})
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     feed = feedparser.parse(r.content)
