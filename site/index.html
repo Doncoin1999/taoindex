@@ -208,7 +208,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .sn{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:700;padding:0 11px;border-radius:8px;background:var(--accsoft);text-decoration:none}
 </style>
 <div class="wrap"><div class="newscol">
-<div class="shead"><div><h2 id="h-news">Latest news</h2><p>Protocol changes, subnet launches, market moves and research, with a short summary of each.</p></div><span id="updated"></span></div>
+<div class="shead"><div><h2 id="h-news">Latest news</h2><p>Protocol changes, subnet launches, market moves and research from across Bittensor, with a link to each full story.</p></div><span id="updated"></span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter news"></div>
 <ul class="feed" id="feed"></ul>
 <p class="note" id="n-note">Sample feed. Headlines and summaries are written for the prototype; each one links to the real source article.</p>
@@ -496,7 +496,6 @@ $("#read").textContent=low?(low.s<50?`${low.name} (${low.s}) is pulling TAOindex
 const note=c=>!live?"":c.status==="missing"?" No usable reading today, so it does not count.":c.status==="building"?` Still building history (${c.days} days), so it counts ${c.w_used}% for now.`:"";
 $("#drv").innerHTML=groupScores.map(g=>`<div class="grp"><div class="gh"><strong>${esc(g.name)}</strong><span>${g.w}%</span><b>${num(g.s)}</b></div><ul class="drv">${g.cs.map(c=>`<li><div class="dt"><strong>${esc(c.name)}</strong><span>${c.w}%</span><b>${num(c.s)}</b></div>${bar(c.s)}<small>${live&&c.reading&&c.s!=null?`<span class="rd">Today: ${esc(c.reading)}.</span> `:""}${esc(c.src)}.${esc(note(c))}${c.credit&&c.link?` <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.credit)}</a>`:""}</small></li>`).join("")}</ul></div>`).join("");
 let lo=0;$("#zones").innerHTML=ZONES.map(([hi,n,c])=>{const r=`<li><span class="num">${lo}–${hi}</span><i style="background:${c}"></i><span>${n}</span></li>`;lo=hi+1;return r}).join("");
-$("#updated").textContent="Updated "+hhmm(IGEN)+" UTC";
 if(live){
 const part=I.coverage<.999?" Some inputs are still building history or had no reading today, so the others count for more; the details are under What moves TAOindex.":"";
 $("#i-note").textContent="Worked out once a day from free, public data. Not investment advice."+part;
@@ -599,7 +598,8 @@ sn:Array.isArray(it.sn)?it.sn.filter(n=>Number.isInteger(n)):[],also:Array.isArr
 if(!items.length)return;
 D.feed=items;renderFeed();
 const ok=(j.sources||[]).filter(x=>x&&x.ok).length;
-$("#n-note").textContent=`Headlines from ${ok||"several"} crypto news sites and the Bittensor code releases, checked every two hours. Each story opens on the publisher's site; the excerpt is from the publisher's own feed.`;
+$("#updated").textContent="Checked every two hours";
+$("#n-note").textContent=`Headlines from ${ok||"several"} sources: crypto news sites, the Bittensor code releases and stories picked each week. Each story opens on the publisher's site; excerpts come from the publisher's own feed.`;
 }catch(e){}
 }
 
