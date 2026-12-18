@@ -52,7 +52,7 @@ MEDIA_A = rss([
      "The serverless inference subnet SN64 grew fast.", NOW - timedelta(hours=3)),
     ("Bitcoin slides below $80,000", "https://a.example/btc", "Markets fall across the board.", NOW - timedelta(hours=5)),
     ("TAO price jumps 12% as staking ETF filing lands", "https://a.example/tao-etf", "A fund files for a staked product.", NOW - timedelta(hours=8)),
-    ("Ancient story about Bittensor", "https://a.example/old", "Old news.", NOW - timedelta(days=30)),
+    ("Ancient story about Bittensor", "https://a.example/old", "Old news.", NOW - timedelta(days=40)),
 ])
 MEDIA_B = rss([
     ("Chutes subnet on Bittensor passes $1M monthly revenue", "https://b.example/chutes",
