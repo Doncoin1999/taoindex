@@ -43,9 +43,11 @@ shot() {
   echo "Saved $name"
 }
 
+# A freshly booted simulator shows a few system banners in its first minute; wait them out.
+sleep 60
 # First launch downloads the data; give it one extra start so every shot has data.
 xcrun simctl launch "$UDID" "$BUNDLE" -tab index
-sleep 15
+sleep 30
 
 shot 1-index -tab index
 shot 2-inputs -tab index -anchor drivers

@@ -71,7 +71,7 @@ struct MediumIndexView: View {
                 }
                 Spacer(minLength: 6)
                 Sparkline(values: snap.recent)
-                    .frame(height: 38)
+                    .frame(height: 46)
                 Text("Last \(snap.recent.count) days")
                     .font(AppFont.fixedText(11))
                     .foregroundStyle(Theme.bandMuted)

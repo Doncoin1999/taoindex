@@ -1,8 +1,27 @@
 import SwiftUI
+import UIKit
 
 @main
 struct TAOindexApp: App {
     @StateObject private var store = Store()
+
+    init() {
+        // Navy bars with white titles in Red Hat Display, as on taoindex.app.
+        let bar = UINavigationBarAppearance()
+        bar.configureWithOpaqueBackground()
+        bar.backgroundColor = UIColor(hex: 0x0b1f4b)
+        bar.shadowColor = .clear
+        let title = UIFont(name: "RedHatDisplay-ExtraBold", size: 18) ?? .boldSystemFont(ofSize: 18)
+        let large = UIFont(name: "RedHatDisplay-ExtraBold", size: 34) ?? .boldSystemFont(ofSize: 34)
+        bar.titleTextAttributes = [.foregroundColor: UIColor.white, .font: UIFontMetrics(forTextStyle: .headline).scaledFont(for: title)]
+        bar.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: large)]
+        let nav = UINavigationBar.appearance()
+        nav.standardAppearance = bar
+        nav.scrollEdgeAppearance = bar
+        nav.compactAppearance = bar
+        nav.compactScrollEdgeAppearance = bar
+        nav.tintColor = .white
+    }
 
     var body: some Scene {
         WindowGroup {

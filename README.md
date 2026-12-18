@@ -176,6 +176,15 @@ It needs three monthly readings. With today's four (SubConnect for September to 
 for December) the trend is +17.5% a month, and the base case reaches about $146M in December 2027.
 The numbers are set in `pipeline/revenue_config.py`.
 
+## The iPhone app
+
+`ios/` holds a native SwiftUI app with a Home Screen and Lock Screen widget. It reads the same JSON files from taoindex.app, so it adds no running cost.
+
+- `ios/project.yml` describes the Xcode project. The workflow `.github/workflows/ios.yml` turns it into `ios/TAOindex.xcodeproj` with XcodeGen, builds the app for the simulator and for iPhone, and commits the project.
+- Run the workflow by hand with "Take App Store screenshots" ticked to refresh `ios/screenshots` (6.9-inch, 1320 x 2868).
+- `ios/APP_STORE.md` has the steps in Xcode and App Store Connect and the texts for the App Store page.
+- The privacy policy and support page the App Store needs are `site/privacy.html` and `site/support.html`.
+
 ## Files kept up to date by hand or by an agent
 
 | File | What it holds | Updated |
