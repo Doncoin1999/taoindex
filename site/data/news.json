@@ -1,10 +1,55 @@
 {
- "generated": "2026-12-18T13:00:20Z",
+ "generated": "2026-12-18T13:01:56Z",
  "sources": [
   {
    "source": "Cointelegraph",
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "source": "Crypto Briefing",
+   "ok": false,
+   "error": "not an RSS or Atom feed"
+  },
+  {
+   "source": "CryptoSlate",
    "ok": true,
-   "stories": 0
+   "stories": 1
+  },
+  {
+   "source": "CoinTurk",
+   "ok": false,
+   "error": "not an RSS or Atom feed"
+  },
+  {
+   "source": "Bitcoin.com News",
+   "ok": false,
+   "error": "HTTP 410"
+  },
+  {
+   "source": "crypto.news",
+   "ok": false,
+   "error": "HTTP 410"
+  },
+  {
+   "source": "AMBCrypto",
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "source": "CoinGape",
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "source": "BeInCrypto",
+   "ok": false,
+   "error": "HTTP 403"
+  },
+  {
+   "source": "Own Your Mind",
+   "ok": true,
+   "stories": 5
   },
   {
    "source": "CoinDesk",
@@ -22,34 +67,14 @@
    "stories": 0
   },
   {
-   "source": "Crypto Briefing",
-   "ok": true,
-   "stories": 0
-  },
-  {
    "source": "Blockworks",
-   "ok": true,
-   "stories": 0
-  },
-  {
-   "source": "CryptoSlate",
-   "ok": true,
-   "stories": 0
-  },
-  {
-   "source": "CoinTurk",
-   "ok": true,
-   "stories": 0
-  },
-  {
-   "source": "Bitcoin.com News",
    "ok": true,
    "stories": 0
   },
   {
    "source": "Subtensor releases",
    "ok": true,
-   "stories": 8
+   "stories": 10
   },
   {
    "source": "Bittensor SDK releases",
@@ -90,6 +115,72 @@
    "sum": "What's Changed Speed up PR CI: shared bittensor-core wheel, parallel SDK pytest, balanced E2E shards by @UnArbosFive in #3471 bittensor-core wheel: build without writer…",
    "sn": [],
    "kind": "release"
+  },
+  {
+   "id": "3805720049bfe208",
+   "date": "2026-12-15T07:30:57Z",
+   "cat": "Protocol",
+   "src": "CryptoSlate",
+   "url": "https://cryptoslate.com/bittensors-answer-to-quantum-computing-creates-a-new-centralization-risk-for-tao-holders/",
+   "title": "Bittensor’s answer to quantum computing creates a new centralization risk for TAO holders",
+   "sum": "Root can halt legacy spending and assign replacement keys, while owners with compatible proofs have a way to regain access themselves. Read the full story on CryptoSlate…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "f7fd4ff1f28a3bfd",
+   "date": "2026-12-13T14:00:00Z",
+   "cat": "Protocol",
+   "src": "Own Your Mind",
+   "url": "https://buttondown.com/ownyourmind/archive/when-will-your-deai-tokens-be-quantum-safe/",
+   "title": "When will your DeAI tokens be quantum-safe?",
+   "sum": "Three chains behind DeAI projects now offer quantum-safe accounts or signatures, and eight have set a date. The keys that can upgrade the projects themselves still have to move…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "73b519ebd64df17d",
+   "date": "2026-12-09T14:02:09Z",
+   "cat": "Markets",
+   "src": "Own Your Mind",
+   "url": "https://buttondown.com/ownyourmind/archive/antseed-holders-can-now-sell-or-stake-ants/",
+   "title": "AntSeed holders can now sell or stake ANTS",
+   "sum": "AntSeed switched on transfers for its ANTS token on 3 December and renounced the contract minutes later, so anyone who earned it can now sell or stake it. Akash's portal to Solana…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "2f540d7d83d7a792",
+   "date": "2026-11-29T08:13:03Z",
+   "cat": "Subnets",
+   "src": "Own Your Mind",
+   "url": "https://buttondown.com/ownyourmind/archive/bittensor-opened-its-paid-tier-to-48-subnets/",
+   "title": "Bittensor opened its paid tier to 48 subnets",
+   "sum": "Bittensor raised the bar that decides which subnets earn emissions on 23 November, from the top 32 to the top 48. Sixteen more subnets now sit at or above it, where the gate lets…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "d610b8e0eb4d9be6",
+   "date": "2026-11-24T02:08:39Z",
+   "cat": "Ecosystem",
+   "src": "Own Your Mind",
+   "url": "https://buttondown.com/ownyourmind/archive/agent-payments-nearly-tripled-in-a-month/",
+   "title": "Agent payments nearly tripled in a month",
+   "sum": "Payments over x402, the rail AI agents use to pay for things in stablecoins, nearly tripled in the 30 days to 22 November on our own count of the chain. Almost all of that growth…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "729fd61d94d4d60e",
+   "date": "2026-11-18T10:14:31Z",
+   "cat": "Ecosystem",
+   "src": "Own Your Mind",
+   "url": "https://buttondown.com/ownyourmind/archive/who-runs-the-servers-behind-ai-agents/",
+   "title": "Who runs the servers behind AI agents",
+   "sum": "Akash's Solana portal took its first two million AKT this week, and ZetaChain set the date to switch off its own chain. We scored the AI agent sector on who runs its servers, and…",
+   "sn": [],
+   "kind": "media"
   }
  ]
 }
