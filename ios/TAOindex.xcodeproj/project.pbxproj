@@ -16,10 +16,12 @@
 		38E955215087791F0CDADFD8 /* RedHatText-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B704FBDA6503AD6CE01B8F19 /* RedHatText-Medium.ttf */; };
 		3F3CB3E6DA98A0950FCD9E3C /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A03D1024C29E5608CAAA254 /* API.swift */; };
 		411CAC4A360DC37E2247BCC2 /* Gauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA122F883A6E6841F23001B2 /* Gauge.swift */; };
+		46CEA7165085EE3047DED1C7 /* Sponsors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B9B0E1481E4F5C31783495 /* Sponsors.swift */; };
 		48A12AB2E97F069D3F822BB7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B0AD1F6D8793F3D72A6E1E /* Theme.swift */; };
 		4909EA4401C6655AA02208F3 /* RedHatDisplay-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 054D3FC7B96826914E71BED1 /* RedHatDisplay-ExtraBold.ttf */; };
 		4A1BD1D35873F9A785E8E1EB /* TAOindexApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B639C9043BBF02983E88522 /* TAOindexApp.swift */; };
 		4C173A4152F050129C305FA5 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F120857D26972E653F3E2AAE /* Models.swift */; };
+		5FCFA6131907F1AA83F7406B /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8706E2C04B6D3157BB4EB2D /* AppConfig.swift */; };
 		62FEA2B45F51193D55DB14EE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9E811408E7547599C08A7403 /* PrivacyInfo.xcprivacy */; };
 		682105A71AB9C82FAA335FC4 /* Format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E40582FCC9B42441ED8713F /* Format.swift */; };
 		6E7B32D3F92B2F977DB7DB73 /* XScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458A2D1700108846C63AEBAF /* XScreen.swift */; };
@@ -34,6 +36,7 @@
 		BB44D7F15F6A50817CA1F07B /* RedHatDisplay-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2FB9569522A80C39496C313E /* RedHatDisplay-Bold.ttf */; };
 		C03D80BD236CB580F1279376 /* RedHatText-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 59EEBBEB415C44B5ECDD26A0 /* RedHatText-Regular.ttf */; };
 		C2BC974284DAA30D328BC689 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A03D1024C29E5608CAAA254 /* API.swift */; };
+		C8C127DFA6B22AFBF8FFC68D /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8706E2C04B6D3157BB4EB2D /* AppConfig.swift */; };
 		CA69D54DFB36D69D93E56044 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB35701089E23DA95140F975 /* Components.swift */; };
 		CA9A690221362B7FD6013A74 /* NewsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46F1370CB93F847B8B95E4C /* NewsScreen.swift */; };
 		D3BC058F42061211D30D779B /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D7E23D955DDE893596801A /* WidgetViews.swift */; };
@@ -85,6 +88,7 @@
 		458A2D1700108846C63AEBAF /* XScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XScreen.swift; sourceTree = "<group>"; };
 		4A03D1024C29E5608CAAA254 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 		59EEBBEB415C44B5ECDD26A0 /* RedHatText-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RedHatText-Regular.ttf"; sourceTree = "<group>"; };
+		60B9B0E1481E4F5C31783495 /* Sponsors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sponsors.swift; sourceTree = "<group>"; };
 		6CABB20F8B525784A8318EEF /* IndexScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndexScreen.swift; sourceTree = "<group>"; };
 		7232B888FDE5C04467B8345A /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		81D7E23D955DDE893596801A /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
@@ -101,6 +105,7 @@
 		F120857D26972E653F3E2AAE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		F46F1370CB93F847B8B95E4C /* NewsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsScreen.swift; sourceTree = "<group>"; };
 		F5B0AD1F6D8793F3D72A6E1E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F8706E2C04B6D3157BB4EB2D /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -108,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				4A03D1024C29E5608CAAA254 /* API.swift */,
+				F8706E2C04B6D3157BB4EB2D /* AppConfig.swift */,
 				8E40582FCC9B42441ED8713F /* Format.swift */,
 				BA122F883A6E6841F23001B2 /* Gauge.swift */,
 				F120857D26972E653F3E2AAE /* Models.swift */,
@@ -161,6 +167,7 @@
 				F46F1370CB93F847B8B95E4C /* NewsScreen.swift */,
 				9E811408E7547599C08A7403 /* PrivacyInfo.xcprivacy */,
 				12DCB5A46037577249C2ED84 /* RevenueScreen.swift */,
+				60B9B0E1481E4F5C31783495 /* Sponsors.swift */,
 				7232B888FDE5C04467B8345A /* Store.swift */,
 				0B639C9043BBF02983E88522 /* TAOindexApp.swift */,
 				CAA8FA96BA13379A87D8499F /* WidgetsPreviewScreen.swift */,
@@ -297,6 +304,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C2BC974284DAA30D328BC689 /* API.swift in Sources */,
+				5FCFA6131907F1AA83F7406B /* AppConfig.swift in Sources */,
 				CA69D54DFB36D69D93E56044 /* Components.swift in Sources */,
 				1FADACEC4FB3E700053240B2 /* Format.swift in Sources */,
 				F8ADF1001B534B4B0F263C40 /* Gauge.swift in Sources */,
@@ -305,6 +313,7 @@
 				8C570D8BD1AA92521FAA2B4F /* MoreScreen.swift in Sources */,
 				CA9A690221362B7FD6013A74 /* NewsScreen.swift in Sources */,
 				79CAD4E0DDBD07A0A3629C0B /* RevenueScreen.swift in Sources */,
+				46CEA7165085EE3047DED1C7 /* Sponsors.swift in Sources */,
 				3190F16827DDC7F8A8E7DAAB /* Store.swift in Sources */,
 				4A1BD1D35873F9A785E8E1EB /* TAOindexApp.swift in Sources */,
 				FF7C459FAACBE54F53F8B9D1 /* Theme.swift in Sources */,
@@ -319,6 +328,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3F3CB3E6DA98A0950FCD9E3C /* API.swift in Sources */,
+				C8C127DFA6B22AFBF8FFC68D /* AppConfig.swift in Sources */,
 				682105A71AB9C82FAA335FC4 /* Format.swift in Sources */,
 				411CAC4A360DC37E2247BCC2 /* Gauge.swift in Sources */,
 				70CAC94AA9FA385DAC625DE9 /* Models.swift in Sources */,
