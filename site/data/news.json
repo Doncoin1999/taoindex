@@ -1,0 +1,95 @@
+{
+ "generated": "2026-12-18T13:00:20Z",
+ "sources": [
+  {
+   "source": "Cointelegraph",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "CoinDesk",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Decrypt",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "The Block",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Crypto Briefing",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Blockworks",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "CryptoSlate",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "CoinTurk",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Bitcoin.com News",
+   "ok": true,
+   "stories": 0
+  },
+  {
+   "source": "Subtensor releases",
+   "ok": true,
+   "stories": 8
+  },
+  {
+   "source": "Bittensor SDK releases",
+   "ok": true,
+   "stories": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "d31e35737cef1a6a",
+   "date": "2026-12-16T20:42:28Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v508",
+   "title": "Subtensor Runtime 508 released",
+   "sum": "What's Changed fix(basket): keep sell-cap live alpha in step with fund holdings by @UnArbosFour in #3492 sdk: pin nonce and mortal era when preparing offline ML-DSA requests by…",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "755e9c3658b3f78a",
+   "date": "2026-12-15T23:34:53Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v507",
+   "title": "Subtensor Runtime 507 released",
+   "sum": "Runtime 507, built from c105acb and finalized on mainnet from block 9730747.",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "c9b80cb7893c792b",
+   "date": "2026-12-15T18:05:14Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v506",
+   "title": "Subtensor Runtime 506 released",
+   "sum": "What's Changed Speed up PR CI: shared bittensor-core wheel, parallel SDK pytest, balanced E2E shards by @UnArbosFive in #3471 bittensor-core wheel: build without writer…",
+   "sn": [],
+   "kind": "release"
+  }
+ ]
+}
