@@ -101,7 +101,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <p class="read" id="read"></p>
 <p class="upd" id="hero-upd"></p>
 <a class="down" href="#drivers">What moves it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-<p class="note">Sample values, set close to today's market. The live index updates every hour.</p>
+<p class="note" id="i-note">Sample values, set close to today's market. The live index updates once a day.</p>
 </div>
 </section>
 
@@ -135,6 +135,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .dt b{text-align:end;font-variant-numeric:tabular-nums}
 .drv .bar{margin:6px 0 4px}
 .drv small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.drv small .rd{color:var(--ink);font-weight:600}
 #chart{width:100%;height:250px;display:block}
 .ax{font-size:12px;fill:var(--muted)}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:8px 0}
@@ -148,15 +149,15 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <div class="shead"><div><h2 id="h-drivers">What moves TAOindex</h2><p>Ten inputs in four groups: the crypto market as a whole, TAO's own market, the Bittensor network and social signals. The groups show whether a move comes from the market tide or from Bittensor itself.</p></div><span id="i-upd"></span></div>
 <div class="dgrid">
 <div class="panel"><h3>Today's inputs</h3><ul class="drv" id="drv"></ul></div>
-<div class="panel"><h3>Last 90 days</h3><svg id="chart" role="img" aria-label="TAOindex over the last 90 days"></svg><p class="note">Sample history.</p></div>
+<div class="panel"><h3>Last 90 days</h3><svg id="chart" role="img" aria-label="TAOindex over the last 90 days"></svg><p class="note" id="h-note">Sample history.</p></div>
 </div>
 <div class="dgrid3">
 <div class="panel"><h3>How it is calculated</h3>
 <ol class="steps">
-<li>Each input is collected every hour from free, public sources.</li>
-<li>Inputs that are already fear and greed scores, such as the crypto Fear &amp; Greed Index, are used as they are. The rest are scored 0 to 100 against their own last 365 days.</li>
+<li>Each input is collected once a day, just after midnight UTC, from free, public sources.</li>
+<li>Inputs that are already on a 0 to 100 scale, such as the crypto Fear &amp; Greed Index and the share of subnets that are rising, are used as they are. The rest are scored 0 to 100 by where today's reading sits among their own last 365 days. An input with under 60 days of history counts for less, and one with under 14 days does not count yet.</li>
 <li>The scores are combined with the weights above: 35% crypto climate, 30% TAO market, 25% Bittensor network and 10% social.</li>
-<li>The official daily value is fixed at 00:00 UTC. This is method v2; a new version is published when the protocol or the inputs change.</li>
+<li>The daily value is worked out at 00:20 UTC and never changed afterwards. This is method v2; a new version is published when the protocol or the inputs change.</li>
 </ol></div>
 <div class="panel"><h3>Reading the index</h3><ul class="zones" id="zones"></ul>
 <p class="note">A sentiment gauge, not a buy or sell signal. Not investment advice.</p></div>
@@ -380,13 +381,12 @@ pre{font-size:13px;margin:10px 0 0;white-space:pre}
 <ul>
 <li>News feeds from crypto media, research desks and subnet blogs</li>
 <li>Release notes from the Bittensor and subnet code repositories</li>
-<li>Bittensor chain data: stake, flows, emissions and subnet prices</li>
-<li>Public price and derivatives data, including the TAO price from CoinGecko</li>
+<li>Bittensor chain data: stake, flows, emissions and subnet prices (TaoMarketCap API)</li>
+<li>Prices and trading volume for TAO and Bitcoin from CoinGecko, and funding rates on the TAO perpetual at Hyperliquid</li>
 <li>Subnet revenue: team dashboards, the SubConnect Revenue Index, taopill.ai, and buybacks and Gamma payments on the Bittensor chain (TaoMarketCap API)</li>
 <li>The Alternative.me Crypto Fear &amp; Greed Index</li>
-<li>Stock market volatility (VIX), Bitcoin options volatility (Deribit DVOL) and stablecoin market share</li>
-<li>X posts from a Bittensor data subnet</li>
-<li>Wikipedia page views as a measure of attention</li>
+<li>Stock market volatility (VIX, from Cboe) and Bitcoin options volatility (DVOL, from Deribit)</li>
+<li>X posts found through Desearch, a Bittensor search subnet</li>
 </ul>
 <h3>Good to know</h3>
 <p>TAOindex is independent and not affiliated with the Opentensor Foundation. Nothing here is investment advice.</p>
@@ -411,15 +411,15 @@ index:{method:"v2",yesterday:18,week:15,
 groups:[{k:"climate",name:"Crypto climate"},{k:"tao",name:"TAO market"},{k:"net",name:"Bittensor network"},{k:"social",name:"Social"}],
 components:[
 {g:"climate",name:"Crypto Fear & Greed",w:20,s:6,src:"The market-wide crypto index, led by Bitcoin, used as it is",credit:"Data: Alternative.me",link:"https://alternative.me/crypto/fear-and-greed-index/"},
-{g:"climate",name:"Risk-on or risk-off",w:15,s:18,src:"Stock market volatility (VIX), Bitcoin options volatility (DVOL) and the stablecoin share of the crypto market; high readings mean risk-off"},
+{g:"climate",name:"Risk-on or risk-off",w:15,s:18,src:"Stock market volatility (VIX, Cboe) and Bitcoin options volatility (DVOL, Deribit); high volatility means risk-off"},
 {g:"tao",name:"TAO momentum",w:12,s:11,src:"TAO price against its 30- and 90-day averages"},
 {g:"tao",name:"TAO against Bitcoin",w:8,s:34,src:"Whether TAO is doing better or worse than Bitcoin over 30 days"},
-{g:"tao",name:"Derivatives",w:10,s:21,src:"Funding rates and open interest on TAO perpetuals"},
+{g:"tao",name:"Derivatives",w:10,s:21,src:"Funding rate on the TAO perpetual at Hyperliquid, 7-day average; high funding means traders pay to be long"},
 {g:"net",name:"Risk appetite",w:10,s:26,src:"Share of stake in subnet tokens rather than root"},
 {g:"net",name:"Capital flow",w:10,s:31,src:"Net TAO staked into subnets over 7 days"},
 {g:"net",name:"Subnet breadth",w:5,s:19,src:"Share of subnets whose token price is rising"},
-{g:"social",name:"Mood on X",w:7,s:24,src:"AI-scored Bittensor posts and their volume against normal"},
-{g:"social",name:"Attention",w:3,s:33,src:"Wikipedia page views for Bittensor"}]},
+{g:"social",name:"Mood on X",w:7,s:24,src:"Bullish against bearish words in the day's Bittensor posts, weighted by views"},
+{g:"social",name:"Attention",w:3,s:33,src:"TAO trading volume against normal, 7-day average (CoinGecko)"}]},
 x:[
 {name:"Sample validator",handle:"validator_sample",ago:"5h",views:"61.4K",likes:"1.2K",text:"v501 is live on all our nodes. Block keys switch to post-quantum at 22:00 UTC tonight. Nothing for stakers to do."},
 {name:"Sample subnet team",handle:"subnet_team_sample",ago:"9h",views:"38.9K",likes:"870",text:"We just paid another subnet for storage with Gamma credits. One wallet, no API key. This is how subnets should trade with each other."},
@@ -459,8 +459,12 @@ const snName=id=>{const r=REV&&REV.subnets.find(s=>s.netuid===id);const n=r?r.na
 
 const wsum=list=>{const w=list.reduce((t,c)=>t+c.w,0);return w?Math.round(list.reduce((t,c)=>t+c.w*c.s,0)/w):0};
 D.index.value=wsum(D.index.components);
-const groupScores=D.index.groups.map(g=>{const cs=D.index.components.filter(c=>c.g===g.k);return{...g,w:cs.reduce((t,c)=>t+c.w,0),s:wsum(cs),cs}});
-const hist=(()=>{let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const a=[];let v=52;for(let i=0;i<90;i++){v+=(rnd()-.5)*7+(i<58?-.55:0);v=Math.max(8,Math.min(90,v));a.push(Math.round(v))}a.splice(82,8,D.index.week,14,16,17,16,17,D.index.yesterday,D.index.value);return a})();
+const groupsOf=I=>I.groups.map(g=>{const cs=I.components.filter(c=>c.g===g.k);return{...g,w:cs.reduce((t,c)=>t+c.w,0),s:g.s!==undefined?g.s:wsum(cs),cs}});
+let groupScores=groupsOf(D.index);
+const SAMPLE_HIST=(()=>{let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const a=[];let v=52;for(let i=0;i<90;i++){v+=(rnd()-.5)*7+(i<58?-.55:0);v=Math.max(8,Math.min(90,v));a.push(Math.round(v))}a.splice(82,8,D.index.week,14,16,17,16,17,D.index.yesterday,D.index.value);return a})();
+// On the live site the page waits for data/index.json, so sample values never flash up.
+const LOCAL=location.protocol==="file:";
+let hist=LOCAL?SAMPLE_HIST:[],histDates=null,histFirstLive=null,IGEN=gen;
 
 function gauge(v){
 const cx=120,cy=112,r=94,sw=20;
@@ -475,32 +479,61 @@ const g=$("#gauge");g.innerHTML=s;g.setAttribute("aria-label",`TAOindex gauge at
 requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#needle").style.transform=`rotate(${(180*v/100).toFixed(1)}deg)`}));
 }
 
+const num=v=>v==null?"–":String(v);
+const bar=s=>s==null?`<span class="bar"></span>`:`<span class="bar"><i style="width:${s}%;background:${col(s)}"></i></span>`;
 function renderIndex(){
-const I=D.index,next=hhmm(new Date(gen.getTime()+36e5));
+const I=D.index,live=!!I.live,y=I.yesterday,w=I.week;
 gauge(I.value);
-$("#hero-sub").textContent=`${zone(I.value)[1]} at ${I.value}: ${diff(I.value-I.yesterday)} from yesterday and ${diff(I.value-I.week)} from a week ago.`;
-$("#hero-upd").textContent=`Updated ${hhmm(gen)} UTC. Next update ${next} UTC.`;
-$("#i-upd").textContent=`Method ${I.method}. Yesterday ${I.yesterday}, a week ago ${I.week}`;
-$("#groups").innerHTML=groupScores.map(g=>`<li><span>${esc(g.name)}</span><b>${g.s}</b><span class="bar"><i style="width:${g.s}%;background:${col(g.s)}"></i></span></li>`).join("");
-const low=groupScores.reduce((a,b)=>b.s<a.s?b:a),rest=I.components.filter(c=>c.g!=="climate");
-$("#read").textContent=`${low.name} (${low.s}) is pulling TAOindex down the most. Without the crypto climate, TAOindex would be ${wsum(rest)}.`;
-$("#drv").innerHTML=groupScores.map(g=>`<div class="grp"><div class="gh"><strong>${esc(g.name)}</strong><span>${g.w}%</span><b>${g.s}</b></div><ul class="drv">${g.cs.map(c=>`<li><div class="dt"><strong>${esc(c.name)}</strong><span>${c.w}%</span><b>${c.s}</b></div><span class="bar"><i style="width:${c.s}%;background:${col(c.s)}"></i></span><small>${esc(c.src)}${c.credit?` <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.credit)}</a>`:""}</small></li>`).join("")}</ul></div>`).join("");
+$("#hero-sub").textContent=`${zone(I.value)[1]} at ${I.value}`+(y!=null&&w!=null?`: ${diff(I.value-y)} from yesterday and ${diff(I.value-w)} from a week ago.`:y!=null?`: ${diff(I.value-y)} from yesterday.`:".");
+$("#hero-upd").textContent=live?`Updated ${dLong(I.date)} at ${hhmm(IGEN)} UTC. Next update ${dShort(I.next_update)} at ${hhmm(new Date(I.next_update))} UTC.`:`Updated ${hhmm(IGEN)} UTC.`;
+$("#i-upd").textContent=`Method ${I.method}.`+(y!=null?` Yesterday ${y}`:"")+(w!=null?`, a week ago ${w}.`:"");
+$("#groups").innerHTML=groupScores.map(g=>`<li><span>${esc(g.name)}</span><b>${num(g.s)}</b>${bar(g.s)}</li>`).join("");
+const scored=groupScores.filter(g=>g.s!=null),low=scored.reduce((a,b)=>b.s<a.s?b:a,scored[0]);
+const rest=I.components.filter(c=>c.g!=="climate"&&c.s!=null);
+const restW=rest.reduce((t,c)=>t+(live?c.w_used:c.w),0),without=restW?Math.round(rest.reduce((t,c)=>t+(live?c.w_used:c.w)*c.s,0)/restW):null;
+$("#read").textContent=low?(low.s<50?`${low.name} (${low.s}) is pulling TAOindex down the most.`:`Every group is at 50 or above; ${low.name} (${low.s}) is the lowest.`)+(without!=null?` Without the crypto climate, TAOindex would be ${without}.`:""):"";
+const note=c=>!live?"":c.status==="missing"?" No usable reading today, so it does not count.":c.status==="building"?` Still building history (${c.days} days), so it counts ${c.w_used}% for now.`:"";
+$("#drv").innerHTML=groupScores.map(g=>`<div class="grp"><div class="gh"><strong>${esc(g.name)}</strong><span>${g.w}%</span><b>${num(g.s)}</b></div><ul class="drv">${g.cs.map(c=>`<li><div class="dt"><strong>${esc(c.name)}</strong><span>${c.w}%</span><b>${num(c.s)}</b></div>${bar(c.s)}<small>${live&&c.reading&&c.s!=null?`<span class="rd">Today: ${esc(c.reading)}.</span> `:""}${esc(c.src)}.${esc(note(c))}${c.credit&&c.link?` <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.credit)}</a>`:""}</small></li>`).join("")}</ul></div>`).join("");
 let lo=0;$("#zones").innerHTML=ZONES.map(([hi,n,c])=>{const r=`<li><span class="num">${lo}–${hi}</span><i style="background:${c}"></i><span>${n}</span></li>`;lo=hi+1;return r}).join("");
-$("#updated").textContent="Updated "+hhmm(gen)+" UTC";
+$("#updated").textContent="Updated "+hhmm(IGEN)+" UTC";
+if(live){
+const part=I.coverage<.999?" Some inputs are still building history or had no reading today, so the others count for more; the details are under What moves TAOindex.":"";
+$("#i-note").textContent="Worked out once a day from free, public data. Not investment advice."+part;
+$("#h-note").textContent=histFirstLive?`Values before ${dShort(histFirstLive)} were worked out afterwards from the stored readings of each day.`:"";
+}
 }
 
 const chart=$("#chart");
 function draw(){
 const W=chart.clientWidth,H=250;if(!W)return;
 chart.setAttribute("viewBox",`0 0 ${W} ${H}`);
-const L=32,R=12,T=8,B=28,iw=W-L-R,ih=H-T-B,X=i=>L+iw*i/(hist.length-1),Y=v=>T+ih*(1-v/100);
+const n=hist.length,L=32,R=12,T=8,B=28,iw=W-L-R,ih=H-T-B,X=i=>L+iw*i/Math.max(1,n-1),Y=v=>T+ih*(1-v/100);
 let s="",lo=0;
 for(const[hi,,c]of ZONES){s+=`<rect x="${L}" y="${Y(hi).toFixed(1)}" width="${iw}" height="${(Y(lo)-Y(hi)).toFixed(1)}" fill="${c}" opacity=".13"/>`;lo=hi}
 for(const v of[0,25,50,75,100])s+=`<text class="ax" x="${L-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${v}</text>`;
-s+=`<text class="ax" x="${L}" y="${H-8}">90 days ago</text><text class="ax" x="${X(45).toFixed(1)}" y="${H-8}" text-anchor="middle">45 days ago</text><text class="ax" x="${X(89).toFixed(1)}" y="${H-8}" text-anchor="end">Today</text>`;
+if(n>1){
+const m=Math.floor((n-1)/2),lab=i=>histDates?dShort(histDates[i]):`${n-1-i} days ago`;
+s+=`<text class="ax" x="${L}" y="${H-8}">${esc(lab(0))}</text><text class="ax" x="${X(m).toFixed(1)}" y="${H-8}" text-anchor="middle">${esc(lab(m))}</text><text class="ax" x="${X(n-1).toFixed(1)}" y="${H-8}" text-anchor="end">Today</text>`;
 s+=`<polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="${hist.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")}"/>`;
-s+=`<circle cx="${X(89).toFixed(1)}" cy="${Y(hist[89]).toFixed(1)}" r="6" fill="${col(hist[89])}" stroke="currentColor" stroke-width="1.5"/>`;
+s+=`<circle cx="${X(n-1).toFixed(1)}" cy="${Y(hist[n-1]).toFixed(1)}" r="6" fill="${col(hist[n-1])}" stroke="currentColor" stroke-width="1.5"/>`;
+}
 chart.innerHTML=s;
+}
+
+async function loadIndex(){
+try{
+const r=await fetch("data/index.json",{cache:"no-store"});if(!r.ok)throw 0;
+const j=await r.json();
+if(!j||!isFinite(j.value)||!Array.isArray(j.components)||!Array.isArray(j.groups)||!Array.isArray(j.history))throw 0;
+const n=v=>v==null||!isFinite(v)?null:Math.round(Number(v));
+D.index={live:true,method:String(j.method||"v2"),value:n(j.value),yesterday:n(j.yesterday),week:n(j.week),date:String(j.date),next_update:String(j.next_update||""),coverage:Number(j.coverage)||0,
+groups:j.groups.map(g=>({k:String(g.k),name:String(g.name),s:n(g.s)})),
+components:j.components.filter(c=>c&&typeof c.name==="string").map(c=>({g:String(c.g),name:c.name,w:Number(c.w)||0,w_used:Number(c.w_used)||0,s:n(c.s),days:c.days,status:String(c.status||"ok"),reading:String(c.reading||""),src:String(c.src||""),credit:c.credit?String(c.credit):"",link:safeUrl(c.link)}))};
+IGEN=new Date(j.generated);groupScores=groupsOf(D.index);
+const H=j.history.filter(h=>h&&isFinite(h.value)&&/^\d{4}-\d\d-\d\d$/.test(h.date));
+if(H.length>1){hist=H.map(h=>Number(h.value));histDates=H.map(h=>h.date);const f=H.find(h=>!h.backfilled);histFirstLive=f&&H[0].backfilled?f.date:null}
+}catch(e){if(!LOCAL){hist=SAMPLE_HIST}}
+renderIndex();draw();
 }
 const chartRO=new ResizeObserver(draw);chartRO.observe(chart);
 
@@ -681,10 +714,10 @@ REV=j;renderRevenue();renderFeed();
 }catch(e){}
 }
 
-function nextAt(h,dow){const now=new Date(),d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));while(d<=now||(dow!=null&&d.getUTCDay()!==dow))d.setUTCDate(d.getUTCDate()+1);return d.toISOString()}
+function nextAt(h,dow,m=0){const now=new Date(),d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h,m));while(d<=now||(dow!=null&&d.getUTCDay()!==dow))d.setUTCDate(d.getUTCDate()+1);return d.toISOString()}
 function renderCal(){
 const old=Date.now()-3*864e5;
-const evs=[...D.calendar.filter(e=>!(e.when&&Date.parse(e.when)<old)),{title:"Daily TAOindex close",when:nextAt(0),kind:"In the app",note:"The official daily value of TAOindex is fixed."},{title:"Weekly digest",when:nextAt(7,1),kind:"In the app",note:"The week's biggest stories and index moves in one summary."}];
+const evs=[...D.calendar.filter(e=>!(e.when&&Date.parse(e.when)<old)),{title:"Daily TAOindex",when:nextAt(0,null,20),kind:"In the app",note:"Today's TAOindex is worked out and fixed."}];
 evs.sort((a,b)=>(a.when?Date.parse(a.when):9e15)-(b.when?Date.parse(b.when):9e15));
 $("#cal").innerHTML=evs.map(e=>{const d=e.when&&new Date(e.when);return `<li class="ev"><div class="when">${d?MON[d.getUTCMonth()]+" "+d.getUTCDate()+`<small>${hhmm(d)} UTC</small>`:esc(e.approx)+"<small>Approximate</small>"}</div><div><span class="kind">${esc(e.kind)}</span><h3>${esc(e.title)}</h3><p>${esc(e.note)}${safeUrl(e.url)?` <a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">Source</a>`:""}</p>${d?`<span class="cd" data-when="${esc(e.when)}"></span>`:""}</div></li>`}).join("");
 tick();
@@ -716,9 +749,9 @@ $("#embeds").addEventListener("change",e=>{EMBED=e.target.checked;try{localStora
 $("#schema").textContent=JSON.stringify({generated:D.generated,index:{method:"v2",value:D.index.value,yesterday:D.index.yesterday,week:D.index.week,groups:[D.index.groups[0]],components:[D.index.components[0]]},x:[{rank:1,name:"…",handle:"…",url:"https://x.com/…/status/…",text:"…",created_at:"2026-12-17T06:00:00Z",views:61400,views_estimated:false,likes:1200,also:0}],feed:[D.feed[0]],calendar:[D.calendar[0]],"data/revenue.json":REV?{as_of:REV.as_of,total:{run_rate:REV.total.run_rate,onchain:REV.total.onchain},forecast:REV.forecast&&REV.forecast.available?{in_12_months:REV.forecast.in_12_months}:{available:false},subnets:[REV.subnets[0]]}:"…"},null,2);
 
 setActive("index");
-renderIndex();renderX();renderChips();renderFeed();renderRevenue();renderCal();
+if(LOCAL)renderIndex();renderX();renderChips();renderFeed();renderRevenue();renderCal();
 setInterval(tick,30000);
-loadLive();loadRevenue();loadCalendar();
+loadIndex();loadLive();loadRevenue();loadCalendar();
 }
 </script>
 </body>

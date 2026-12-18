@@ -139,7 +139,7 @@ def derive(store: dict) -> dict[str, dict]:
         "flow": change(g("subnet_tao", {}), 7),
         "breadth": g("breadth", {}),
         "x_mood": g("x_mood", {}),
-        "attention": rolling_mean(g("wiki_views", {}), 7, 5),
+        "attention": rolling_mean(g("tao_volume", {}), 7, 5),
     }
 
 
@@ -236,7 +236,7 @@ def label(c: dict) -> str:
             "flow": lambda: f"{r:+.1%} in 7 days",
             "breadth": lambda: f"{r:.0%} of subnets up over 7 days",
             "x_mood": lambda: f"{r:+.2f} on a scale from -1 to +1",
-            "attention": lambda: f"{r:,.0f} views a day",
+            "attention": lambda: f"${r / 1e6:,.0f}M traded a day",
         }[k]()
     except Exception:  # noqa: BLE001
         return ""

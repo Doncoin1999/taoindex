@@ -4,7 +4,7 @@
 Runs once a day, just after midnight UTC, when the crypto Fear & Greed index has updated.
 Each run:
   1. fetches the inputs from free sources (no keys): Alternative.me, Cboe, Deribit, CoinGecko,
-     Hyperliquid, TaoMarketCap and Wikimedia, plus the day's mood on X from the X job,
+     Hyperliquid and TaoMarketCap, plus the day's mood on X from the X job,
   2. adds them to data/index_inputs.csv, so a source that is down for a day changes nothing,
   3. scores each input from 0 to 100 (mostly by where today's reading sits in the last 365 days),
   4. averages the scores with the weights in pipeline/index_config.py; inputs with less than

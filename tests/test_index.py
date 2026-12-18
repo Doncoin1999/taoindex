@@ -64,16 +64,15 @@ class FakeSession:
             return Resp({"result": {"data": data, "continuation": None}})
         if "coingecko" in url:
             base = 300 if "bittensor" in url else 90000
-            prices = [[int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000), wave(i, base, base * .3, 90)] for i, d in enumerate(ds[-366:])]
-            return Resp({"prices": prices})
+            ts = [int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000) for d in ds[-366:]]
+            return Resp({"prices": [[t, wave(i, base, base * .3, 90)] for i, t in enumerate(ts)],
+                         "total_volumes": [[t, wave(i, 1e8, 4e7, 30)] for i, t in enumerate(ts)]})
         if "analytics/chain" in url:
             return Resp([{"ts": f"{d}T23:59:59Z", "tao_in_subnets_percent": wave(i, 30, 5), "tao_on_root_percent": 40,
                           "total_subnet_tao": wave(i, 1e6, 2e5, 45), "root_amount": 2e6} for i, d in enumerate(ds[-366:])])
         if "subnets/table" in url:
             return Resp([{"subnet": 0, "price_difference_week": 1}] +
                         [{"subnet": n, "is_active": True, "price_difference_week": (-5 if n % 3 else 4)} for n in range(1, 61)])
-        if "wikimedia" in url:
-            return Resp({"items": [{"timestamp": f"{d:%Y%m%d}00", "views": int(wave(i, 400, 150))} for i, d in enumerate(ds)]})
         return Resp(status=404)
 
     def post(self, url, json=None, **kw):

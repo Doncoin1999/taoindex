@@ -99,17 +99,22 @@ def dvol(session, now: datetime) -> dict:
 
 
 def coingecko(session) -> dict:
+    """Daily prices of TAO and Bitcoin, and TAO's trading volume."""
     out = {}
     for coin, key in (("bittensor", "tao_usd"), ("bitcoin", "btc_usd")):
         j = _get(session, ic.URLS["coingecko"].format(id=coin)).json()
-        series = {}
-        for ts, price in j.get("prices") or []:
-            v = _num(price)
-            if v:
-                series[_day(ts)] = v      # the last point of a day wins, so today is the latest price
-        if not series:
+        for field, name in (("prices", key), ("total_volumes", "tao_volume" if coin == "bittensor" else None)):
+            if not name:
+                continue
+            series = {}
+            for ts, v in j.get(field) or []:
+                v = _num(v)
+                if v:
+                    series[_day(ts)] = v  # the last point of a day wins, so today is the latest
+            if series:
+                out[name] = series
+        if key not in out:
             raise SourceError(f"no prices for {coin}")
-        out[key] = series
         time.sleep(ic.CG_PAUSE)           # stay well inside the free rate limit
     return out
 
@@ -185,19 +190,6 @@ def tmc_breadth(session, today: date) -> dict:
     return {"breadth": {today.isoformat(): sum(c > 0 for c in changes) / len(changes)}}
 
 
-def wiki(session, today: date) -> dict:
-    start = (today - timedelta(days=420)).strftime("%Y%m%d")
-    end = today.strftime("%Y%m%d")
-    j = _get(session, ic.URLS["wiki"].format(article=ic.WIKI_ARTICLE, start=start, end=end)).json()
-    out = {}
-    for item in j.get("items") or []:
-        v = _num(item.get("views"))
-        ts = str(item.get("timestamp", ""))
-        if v is not None and len(ts) >= 8:
-            out[f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"] = v
-    if not out:
-        raise SourceError("no page views")
-    return {"wiki_views": out}
 
 
 def x_mood(path) -> dict:
@@ -223,7 +215,6 @@ def fetch_all(session, now: datetime, log) -> dict:
         ("Hyperliquid", lambda: hyperliquid_funding(session, now)),
         ("TaoMarketCap chain", lambda: tmc_chain(session)),
         ("TaoMarketCap subnets", lambda: tmc_breadth(session, today)),
-        ("Wikimedia", lambda: wiki(session, today)),
     ]
     got = {}
     for name, fn in calls:

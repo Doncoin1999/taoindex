@@ -26,9 +26,7 @@ URLS = {
     "hyperliquid": _get("IDX_HYPERLIQUID_URL", "https://api.hyperliquid.xyz/info"),
     "tmc_chain": _get("IDX_TMC_CHAIN_URL", "https://api.taomarketcap.com/public/v1/analytics/chain/?span=1Y"),
     "tmc_table": _get("IDX_TMC_TABLE_URL", "https://api.taomarketcap.com/public/v1/subnets/table/"),
-    "wiki": _get("IDX_WIKI_URL", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{article}/daily/{start}/{end}"),
 }
-WIKI_ARTICLE = _get("IDX_WIKI_ARTICLE", "Bittensor")
 PERP_COIN = _get("IDX_PERP_COIN", "TAO")
 
 GROUPS = [
@@ -62,7 +60,7 @@ COMPONENTS = [
     {"key": "x_mood", "g": "social", "name": "Mood on X", "w": 7, "kind": "pct",
      "src": "Bullish against bearish words in the day's Bittensor posts, weighted by views"},
     {"key": "attention", "g": "social", "name": "Attention", "w": 3, "kind": "pct",
-     "src": "Wikipedia page views for Bittensor, 7-day average (Wikimedia)"},
+     "src": "TAO trading volume against normal, 7-day average (CoinGecko)"},
 ]
 
 ZONES = [(24, "Extreme fear"), (44, "Fear"), (55, "Neutral"), (75, "Greed"), (100, "Extreme greed")]
