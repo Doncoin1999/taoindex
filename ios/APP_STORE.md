@@ -100,3 +100,35 @@ Gratis. Velg alle land. Hvis Apple sier fra om at kryptoapper ikke er tillatt i 
 ## Skjermbildene
 
 `ios/screenshots` lages av GitHub-jobben «iOS app» når den startes for hånd med «Take App Store screenshots» huket av. De er 1320 × 2868 piksler, som App Store krever for 6.9-tommers iPhone.
+
+## Tvungen oppdatering og sponsorplasser (`site/data/app.json`)
+
+Appen leser denne filen fra taoindex.app hver gang den starter.
+
+- **Tvinge en oppdatering:** Sett `"min_version"` til den nye versjonen, for eksempel `"1.1"`, når den er godkjent i App Store. Alle med eldre versjon får da bare skjermen «Update TAOindex» med en knapp til App Store. Er telefonen uten nett, brukes forrige kjente innstilling.
+- **App Store-lenken:** Når appen er opprettet i App Store Connect, legger du lenken inn i `"store_url"`, for eksempel `"https://apps.apple.com/app/id1234567890"` med appens Apple ID.
+- **Sponsorer:** Sett `"ads": true` og legg inn sponsorer. Plassene er `"index"` (under de fire gruppene), `"news"` (etter tredje sak) og `"revenue"` (under prognosen). Det er ingen sporing og ingen telling av visninger.
+
+```json
+{
+  "min_version": "1.0",
+  "update_message": "A new version of TAOindex is ready. Update to keep using the app.",
+  "store_url": "https://apps.apple.com/app/id1234567890",
+  "ads": true,
+  "sponsors": [
+    {
+      "id": "acme-jan27",
+      "placement": "news",
+      "name": "Acme",
+      "title": "Run your own Bittensor miner",
+      "text": "GPU servers in Oslo, ready in minutes.",
+      "url": "https://acme.example",
+      "cta": "See plans",
+      "from": "2027-01-01",
+      "until": "2027-01-31"
+    }
+  ]
+}
+```
+
+Sett aldri `min_version` høyere enn versjonen som faktisk er ute i App Store, ellers blir alle låst ute.
