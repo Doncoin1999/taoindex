@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import config  # noqa: E402
 import llm_filter  # noqa: E402
+import mood  # noqa: E402
 import ranking  # noqa: E402
 from xsources import ProviderError, iso, make_provider, parse_time, utcnow  # noqa: E402
 
@@ -75,7 +76,8 @@ def minutes_since(stamp: str | None, now: datetime) -> float:
 
 
 def run(provider_names: list[str], now: datetime | None = None, dry_run: bool = False,
-        output_file: Path | None = None, state_file: Path | None = None) -> tuple[dict, dict]:
+        output_file: Path | None = None, state_file: Path | None = None,
+        mood_file: Path | None = None) -> tuple[dict, dict]:
     now = now or utcnow()
     output_file = output_file or config.OUTPUT_FILE
     state_file = state_file or config.STATE_FILE
@@ -122,6 +124,13 @@ def run(provider_names: list[str], now: datetime | None = None, dry_run: bool = 
     if off_topic:
         log["notes"].append(f"language model removed {len(off_topic)} post(s)")
         candidates = [p for p in candidates if p["id"] not in off_topic]
+
+    # The day's mood on X, for TAOindex. Only from a fresh search, never from made-up posts.
+    if provider is not None and provider.name != "mock" and not dry_run:
+        n_mood, day_mood = mood.day_mood(candidates, ranking.views_of)
+        if day_mood is not None and n_mood >= 5:
+            mood.upsert(mood_file or config.X_MOOD_FILE, now.date(), n_mood, day_mood)
+            log["notes"].append(f"mood on X: {day_mood:+.2f} from {n_mood} posts")
 
     top = ranking.select_top(candidates)
     source = provider.name if provider else state.get("last_source", "stored")

@@ -69,6 +69,9 @@ def read_blocklist(path=None):
 
 
 BLOCKED_HANDLES = read_blocklist()
+
+# The day's mood of the posts, used by the TAOindex job (one line per day, committed).
+X_MOOD_FILE = ROOT / _get("X_MOOD_FILE", "data/x_mood.csv")
 TEXT_MAX_CHARS = _get("X_TEXT_MAX_CHARS", 400)
 
 # Refreshing view counts for the best candidates.
