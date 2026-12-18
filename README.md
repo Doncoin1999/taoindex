@@ -44,6 +44,34 @@ Every day at 00:20 UTC, after the crypto Fear & Greed index has updated, GitHub 
 
 Run it by hand under **Actions → Update TAOindex → Run workflow**.
 
+## How the news job works
+
+Every two hours GitHub Actions runs `pipeline/fetch_news.py`. It costs nothing and needs no keys.
+
+1. It reads the sources in `data/news_sources.json`:
+   - Bittensor tag feeds (CryptoSlate, Blockonomi), where every story is kept,
+   - general crypto feeds (Crypto Briefing, Cointelegraph, CoinDesk, Decrypt, The Block,
+     Bitcoin.com News, CoinTurk, the Own Your Mind newsletter), where only stories that name
+     Bittensor, Subtensor, dTAO or TAO in the headline are kept,
+   - the release pages of the Subtensor and Bittensor SDK code, newest three of each,
+   - `data/news_manual.json`: stories picked by hand or by the weekly check.
+2. It leaves out price predictions, sorts each story into Protocol, Subnets, Markets, Ecosystem
+   or Research, and tags the subnets it names.
+3. The same story from several publishers is shown once, with "Also reported by".
+4. Stories stay for 45 days, at most 80 at a time.
+5. `site/data/news.json` is only rewritten when a story is added or removed, so Cloudflare does
+   not rebuild the site for nothing (the free plan allows 500 builds a month).
+
+The app shows the publisher's headline, name and date, a short excerpt from the publisher's own
+feed (none for hand-picked stories), and links to the full article. The log of each run says how
+many stories every feed had and why the rest were left out.
+
+To add a story by hand, add an object to `data/news_manual.json`:
+
+```json
+[{"title": "The publisher's own headline", "src": "Publisher", "url": "https://...", "date": "2026-12-18", "cat": "Subnets"}]
+```
+
 ## How the X job works
 
 Every 6 hours GitHub Actions runs `pipeline/fetch_x.py`, which:
@@ -156,13 +184,15 @@ The numbers are set in `pipeline/revenue_config.py`.
 | `data/revenue_history.csv` | Total run rate per month (SubConnect and TAOindex) | Monthly; the job adds TAOindex's own line |
 | `data/x_blocklist.txt` | Accounts never shown among the top X posts, one per line | When spam shows up |
 | `site/data/calendar.json` | Network events: `title`, `when` (UTC time) or `approx` (text), `kind`, `note`, `url` | When something is announced |
+| `data/news_manual.json` | Hand-picked news stories (headline, publisher, link, date) | Weekly |
+| `data/news_sources.json` | The feeds the news job reads | When a feed is added or stops working |
 
 Each change is an ordinary commit, so `git log` shows who changed what and when. Events more than
 three days old are hidden by the app.
 
 The jobs write these files themselves; there is no need to edit them:
 `data/index_inputs.csv`, `data/index_history.csv`, `data/x_mood.csv`, `data/gamma_snapshots.csv`
-and everything in `site/data/` except `calendar.json`.
+and everything in `site/data/` except `calendar.json`, including `news.json`.
 
 ## Setup (about 15 minutes)
 
