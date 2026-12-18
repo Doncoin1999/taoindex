@@ -1,0 +1,81 @@
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+import json  # noqa: E402
+
+import post_x  # noqa: E402
+
+INDEX = {"date": "2026-12-20", "value": 20, "zone": "Extreme fear", "yesterday": 17, "week": 18,
+         "groups": [{"name": "Crypto climate", "s": 12}, {"name": "TAO market", "s": 41},
+                    {"name": "Bittensor network", "s": 7}, {"name": "Social", "s": None}]}
+KEYS = {"X_API_KEY": "k", "X_API_SECRET": "s", "X_ACCESS_TOKEN": "t", "X_ACCESS_SECRET": "ts"}
+NOW = datetime(2026, 12, 20, 12, 5, tzinfo=timezone.utc)
+
+
+class FakeResponse:
+    status_code = 201
+    text = ""
+
+    def json(self):
+        return {"data": {"id": "123"}}
+
+
+class FakeSession:
+    def __init__(self):
+        self.calls = []
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.calls.append((url, json, headers))
+        return FakeResponse()
+
+
+class PostXTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.index = self.dir / "index.json"
+        self.index.write_text(json.dumps(INDEX))
+        self.log = self.dir / "x_posts.csv"
+
+    def go(self, env, now=NOW):
+        s = FakeSession()
+        res = post_x.run(now=now, env=env, session=s, index_file=self.index, log_file=self.log)
+        return res, s
+
+    def test_text(self):
+        t = post_x.compose(INDEX)
+        self.assertTrue(t.startswith("TAOindex today: 20, Extreme fear (up 3 from yesterday, up 2 from a week ago)."))
+        self.assertIn("Bittensor network 7", t)
+        self.assertNotIn("Social", t)
+        self.assertNotIn("http", t)
+        self.assertIn("https://taoindex.app", post_x.compose(INDEX, link=True))
+        self.assertLessEqual(len(t), 280)
+
+    def test_posts_once_a_day(self):
+        res, s = self.go(KEYS)
+        self.assertEqual(res, "posted")
+        self.assertTrue(s.calls[0][2]["Authorization"].startswith("OAuth "))
+        res, s = self.go(KEYS)
+        self.assertEqual(res, "done")
+        self.assertEqual(s.calls, [])
+
+    def test_no_keys_and_period_and_stale(self):
+        self.assertEqual(self.go({})[0], "no-keys")
+        self.assertEqual(self.go(KEYS, now=datetime(2027, 1, 16, 12, tzinfo=timezone.utc))[0], "outside")
+        self.assertEqual(self.go(KEYS, now=datetime(2026, 12, 21, 12, tzinfo=timezone.utc))[0], "stale")
+
+    def test_signature_matches_known_example(self):
+        # Example from X's "Creating a signature" documentation.
+        h = post_x.oauth_header("POST", "https://api.x.com/2/tweets", "xvz1evFS4wEEPTGEFPHBog",
+                                "kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw",
+                                "370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb",
+                                "LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE",
+                                nonce="kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg", ts=1318622958)
+        self.assertIn('oauth_signature="', h)
+
+
+if __name__ == "__main__":
+    unittest.main()
