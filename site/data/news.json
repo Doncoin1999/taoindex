@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T13:13:15Z",
+ "generated": "2026-12-18T19:13:02Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -44,7 +44,7 @@
   {
    "source": "The Block",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Bitcoin.com News",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,39 @@
   }
  ],
  "items": [
+  {
+   "id": "51d547c4126b2a94",
+   "date": "2026-12-18T16:03:54Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v509",
+   "title": "Subtensor Runtime 509 released",
+   "sum": "What's Changed docs: add post-quantum Bittensor guide by @UnArbosFive in #3505 docs: clarify post-quantum guide by @UnArbosFive in #3508 docs: update post-quantum guide by…",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "60c89b81fe5eb450",
+   "date": "2026-12-18T15:03:25Z",
+   "cat": "Protocol",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-adds-post-quantum-block-signing-plans-metamask-bridge-for-compute-and-storage/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-adds-post-quantum-block-signing-plans-metamask-bridge-for-compute-and-storage",
+   "title": "Bittensor adds post-quantum block signing, plans MetaMask bridge for compute and storage",
+   "sum": "🚨 Bittensor activates post-quantum block signing for upgraded network security. 🧠 Subnets draining liquidity pools may lose token emissions as new rules roll out. 🔗 MetaMask…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "4a0e3bff85c207d3",
+   "date": "2026-12-18T14:00:00Z",
+   "cat": "Protocol",
+   "src": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121",
+   "title": "Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes",
+   "sum": "Bittensor can restrict transfers using legacy signatures within minutes of a governance decision, its co-founder said.",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "d31e35737cef1a6a",
    "date": "2026-12-16T20:42:28Z",
@@ -87,17 +120,6 @@
    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v507",
    "title": "Subtensor Runtime 507 released",
    "sum": "Runtime 507, built from c105acb and finalized on mainnet from block 9730747.",
-   "sn": [],
-   "kind": "release"
-  },
-  {
-   "id": "c9b80cb7893c792b",
-   "date": "2026-12-15T18:05:14Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v506",
-   "title": "Subtensor Runtime 506 released",
-   "sum": "What's Changed Speed up PR CI: shared bittensor-core wheel, parallel SDK pytest, balanced E2E shards by @UnArbosFive in #3471 bittensor-core wheel: build without writer…",
    "sn": [],
    "kind": "release"
   },
