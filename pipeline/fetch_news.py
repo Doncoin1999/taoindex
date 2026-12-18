@@ -138,20 +138,27 @@ def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> lis
         raise RuntimeError("not an RSS or Atom feed")
     kind = src.get("kind", "media")
     out = []
+    why = {"old": 0, "other topic": 0, "prediction": 0, "no link": 0}
+    newest = None
     for e in feed.entries:
         url = (e.get("link") or "").strip()
         title = news.clean(e.get("title", ""))
         if not url.startswith("https://") or not title:
+            why["no link"] += 1
             continue
         when = entry_time(e) or now
+        newest = max(newest or when, when)
         if (now - when).days > MAX_AGE_NEW_DAYS:
+            why["old"] += 1
             continue
         body = e.get("summary") or (e.get("content") or [{}])[0].get("value", "")
         summary = news.excerpt(body)
         if kind == "media" and news.skip(title):
+            why["prediction"] += 1
             continue
         # Feeds of a "bittensor" tag are relevant by definition; general feeds are filtered.
         if kind == "media" and src.get("filter", True) and not news.is_relevant(title, news.clean(body)[:600]):
+            why["other topic"] += 1
             continue
         if kind == "release":
             title = src.get("title", "{title}").format(title=title)
@@ -166,6 +173,8 @@ def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> lis
             "sn": news.subnet_tags(f"{title} {summary}", names),
             "kind": kind,
         })
+    left = ", ".join(f"{v} {k}" for k, v in why.items() if v)
+    log(f"  {src['name']}: {len(feed.entries)} in feed" + (f", newest {newest:%Y-%m-%d}" if newest else "") + (f"; left out: {left}" if left else ""))
     return out
 
 
