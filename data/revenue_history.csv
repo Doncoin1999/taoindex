@@ -1,0 +1,5 @@
+date,run_rate_usd,low_usd,high_usd,source,url,method
+2026-09-01,35000000,28000000,35000000,SubConnect Revenue Index,https://cryptobriefing.com/bittensor-subnets-annualized-revenue/,external
+2026-10-01,50000000,,,SubConnect Revenue Index,https://cryptobriefing.com/bittensor-revenue-run-rate-70m/,external
+2026-11-01,70000000,,,SubConnect Revenue Index,https://cryptobriefing.com/bittensor-revenue-run-rate-70m/,external
+2026-12-16,68714000,,,TAOindex estimate,https://taoindex.app/#taorevenues,taoindex

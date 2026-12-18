@@ -1,0 +1,19 @@
+date,netuid,name,category,metric,annualized_usd,low_usd,high_usd,source,url,note
+2026-09-01,51,Lium,Compute,estimate,9000000,8000000,10000000,SubConnect Revenue Index (first edition),https://cryptobriefing.com/bittensor-subnets-annualized-revenue/,Range from the late-August index
+2026-09-01,4,Targon,Compute,estimate,5750000,5500000,6000000,SubConnect Revenue Index (first edition),https://cryptobriefing.com/bittensor-subnets-annualized-revenue/,Range from the late-August index
+2026-09-01,64,Chutes,Inference,estimate,4500000,4000000,5000000,SubConnect Revenue Index (first edition),https://cryptobriefing.com/bittensor-subnets-annualized-revenue/,Range from the late-August index
+2026-12-16,51,Lium,Compute,reported,42400000,,,taopill.ai (team dashboard),https://taopill.ai/,Last 30 days annualized; self-reported
+2026-12-16,51,Lium,Compute,onchain,14900000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,4,Targon,Compute,reported,10200000,,,taopill.ai (team dashboard),https://taopill.ai/,Last 30 days annualized; self-reported
+2026-12-16,4,Targon,Compute,onchain,2700000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,53,Engy,Compute,reported,2200000,,,taopill.ai (team dashboard),https://taopill.ai/,Last 30 days annualized; self-reported
+2026-12-16,53,Engy,Compute,onchain,1500000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,41,Almanac,Prediction markets,reported,782000,,,taopill.ai (team dashboard),https://taopill.ai/,Last 30 days annualized; self-reported
+2026-12-16,41,Almanac,Prediction markets,onchain,1100000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,93,Bitcast,Creator marketing,reported,134000,,,taopill.ai (team dashboard),https://taopill.ai/,Last 30 days annualized; self-reported
+2026-12-16,93,Bitcast,Creator marketing,onchain,0,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,64,Chutes,Inference,onchain,446000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized; the team does not publish revenue
+2026-12-16,8,Vanta,Trading,onchain,2600000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized; the team does not publish revenue
+2026-12-16,28,SayGM,Other,onchain,2400000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized
+2026-12-16,75,Hippius,Storage,onchain,80000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,Last 30 days annualized; the team does not publish revenue
+2026-12-16,other,Other tracked subnets,Other,onchain,3100000,,,taopill.ai (buybacks and Gamma),https://taopill.ai/,About 30 smaller subnets; the $28.8M on-chain total minus the rows above

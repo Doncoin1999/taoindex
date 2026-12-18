@@ -1,0 +1,2 @@
+# Accounts that are never shown in "Most viewed on X".
+# One handle per line, without @. Text after # is a comment, e.g. the reason and date.

@@ -1,0 +1,8 @@
+{
+ "updated": "2026-12-18",
+ "events": [
+  {"title": "Block keys switch to post-quantum cryptography", "when": "2026-12-17T22:00:00Z", "kind": "Protocol", "note": "Node operators must run Subtensor v501 before the switch. Holders need to do nothing.", "url": ""},
+  {"title": "Revised November buyback figures", "approx": "Mid-Dec", "kind": "Data release", "note": "SubConnect reviews its provisional November numbers.", "url": ""},
+  {"title": "Next TAO halving", "approx": "Late 2029", "kind": "Protocol", "note": "Estimate from issuance of about 3,600 TAO a day. The chain sets the exact block.", "url": ""}
+ ]
+}

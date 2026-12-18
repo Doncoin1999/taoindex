@@ -1,0 +1,58 @@
+name: Update TAOrevenues
+
+on:
+  schedule:
+    - cron: "41 5 * * *"     # once a day at 05:41 UTC
+  push:
+    paths:                    # also when you edit the revenue figures
+      - "data/revenue_observations.csv"
+      - "data/revenue_feeds.json"
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-revenue
+  cancel-in-progress: false
+
+jobs:
+  revenue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - run: pip install -r pipeline/requirements.txt
+
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+      - name: Work out run rates and the forecast
+        env:
+          REV_GAMMA_IN_TOTAL: ${{ vars.REV_GAMMA_IN_TOTAL }}
+          REV_GAMMA_NETUIDS: ${{ vars.REV_GAMMA_NETUIDS }}
+          REV_TAO_PRICE_USD: ${{ vars.REV_TAO_PRICE_USD }}
+          REV_BASE_LONG_RUN: ${{ vars.REV_BASE_LONG_RUN }}
+          REV_BASE_HALF_LIFE: ${{ vars.REV_BASE_HALF_LIFE }}
+        run: python pipeline/fetch_revenue.py
+
+      - name: Publish the result
+        run: |
+          git config user.name "taoindex-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/revenue.json data/revenue_history.csv
+          [ -f data/gamma_snapshots.csv ] && git add data/gamma_snapshots.csv
+          if git diff --cached --quiet; then
+            echo "No change to publish."
+            exit 0
+          fi
+          git commit -m "Update TAOrevenues"
+          git pull --rebase --autostash
+          git push

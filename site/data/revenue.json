@@ -1,0 +1,515 @@
+{
+ "generated": "2026-12-17T15:20:42Z",
+ "as_of": "2026-12-16",
+ "currency": "USD",
+ "total": {
+  "run_rate": 68714000,
+  "onchain": 28826000,
+  "onchain_share": 0.41950694181680587,
+  "by_basis": {
+   "reported": 54934000,
+   "onchain": 9280000,
+   "estimate": 4500000
+  },
+  "subnets": 9,
+  "previous": {
+   "date": "2026-11-01",
+   "run_rate": 70000000,
+   "source": "SubConnect Revenue Index"
+  },
+  "change_vs_previous": -0.018371428571428594
+ },
+ "emissions": {
+  "tao_per_day": 3600.0,
+  "tao_usd": 196.0,
+  "price_source": "fallback",
+  "annual_value": 257544000,
+  "coverage": 0.2668048954741714,
+  "coverage_onchain": 0.1119265057621222
+ },
+ "history": [
+  {
+   "date": "2026-09-01",
+   "run_rate": 35000000,
+   "low": 28000000,
+   "high": 35000000,
+   "source": "SubConnect Revenue Index",
+   "url": "https://cryptobriefing.com/bittensor-subnets-annualized-revenue/",
+   "method": "external"
+  },
+  {
+   "date": "2026-10-01",
+   "run_rate": 50000000,
+   "low": null,
+   "high": null,
+   "source": "SubConnect Revenue Index",
+   "url": "https://cryptobriefing.com/bittensor-revenue-run-rate-70m/",
+   "method": "external"
+  },
+  {
+   "date": "2026-11-01",
+   "run_rate": 70000000,
+   "low": null,
+   "high": null,
+   "source": "SubConnect Revenue Index",
+   "url": "https://cryptobriefing.com/bittensor-revenue-run-rate-70m/",
+   "method": "external"
+  },
+  {
+   "date": "2026-12-16",
+   "run_rate": 68714000,
+   "low": null,
+   "high": null,
+   "source": "TAOindex estimate",
+   "url": "https://taoindex.app/#taorevenues",
+   "method": "taoindex"
+  }
+ ],
+ "forecast": {
+  "available": true,
+  "method": "Damped trend v1",
+  "trend_per_month": 0.17535892513353346,
+  "start_growth_per_month": 0.17535892513353346,
+  "readings_used": 4,
+  "scenarios": {
+   "low": {
+    "start_share_of_trend": 0.4,
+    "long_run_per_month": 0.0,
+    "half_life_months": 2.0
+   },
+   "base": {
+    "start_share_of_trend": 1.0,
+    "long_run_per_month": 0.020201340026755776,
+    "half_life_months": 3.0
+   },
+   "high": {
+    "start_share_of_trend": 1.25,
+    "long_run_per_month": 0.035619708799623284,
+    "half_life_months": 5.0
+   }
+  },
+  "months": [
+   {
+    "date": "2027-01-16",
+    "low": 71927083,
+    "base": 78438900,
+    "high": 82294654
+   },
+   {
+    "date": "2027-02-16",
+    "low": 74289348,
+    "base": 87488359,
+    "high": 96722247
+   },
+   {
+    "date": "2027-03-16",
+    "low": 76006399,
+    "base": 95802859,
+    "high": 111832314
+   },
+   {
+    "date": "2027-04-16",
+    "low": 77244436,
+    "base": 103386669,
+    "high": 127472148
+   },
+   {
+    "date": "2027-05-16",
+    "low": 78132013,
+    "base": 110285109,
+    "high": 143506649
+   },
+   {
+    "date": "2027-06-16",
+    "low": 78765773,
+    "base": 116566544,
+    "high": 159821563
+   },
+   {
+    "date": "2027-07-16",
+    "low": 79217009,
+    "base": 122309419,
+    "high": 176324599
+   },
+   {
+    "date": "2027-08-16",
+    "low": 79537641,
+    "base": 127593636,
+    "high": 192944998
+   },
+   {
+    "date": "2027-09-16",
+    "low": 79765144,
+    "base": 132495303,
+    "high": 209632047
+   },
+   {
+    "date": "2027-10-16",
+    "low": 79926406,
+    "base": 137083890,
+    "high": 226352965
+   },
+   {
+    "date": "2027-11-16",
+    "low": 80040633,
+    "base": 141421005,
+    "high": 243090517
+   },
+   {
+    "date": "2027-12-16",
+    "low": 80121501,
+    "base": 145560184,
+    "high": 259840555
+   }
+  ],
+  "in_12_months": {
+   "date": "2027-12-16",
+   "low": 80121501,
+   "base": 145560184,
+   "high": 259840555
+  },
+  "next_12_months_revenue": {
+   "low": 77439136,
+   "base": 113334065,
+   "high": 161189332
+  },
+  "matches_emissions_base": null
+ },
+ "subnets": [
+  {
+   "netuid": 51,
+   "name": "Lium",
+   "category": "Compute",
+   "run_rate": 42400000,
+   "share": 0.6171,
+   "basis": "reported",
+   "basis_date": "2026-12-16",
+   "confidence": "High",
+   "reported": 42400000,
+   "onchain": 14900000,
+   "estimate": 9000000,
+   "estimate_range": [
+    8000000,
+    10000000
+   ],
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; self-reported",
+   "sources": [
+    {
+     "name": "taopill.ai (team dashboard)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "SubConnect Revenue Index (first edition)",
+     "url": "https://cryptobriefing.com/bittensor-subnets-annualized-revenue/",
+     "date": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "netuid": 4,
+   "name": "Targon",
+   "category": "Compute",
+   "run_rate": 10200000,
+   "share": 0.1484,
+   "basis": "reported",
+   "basis_date": "2026-12-16",
+   "confidence": "High",
+   "reported": 10200000,
+   "onchain": 2700000,
+   "estimate": 5750000,
+   "estimate_range": [
+    5500000,
+    6000000
+   ],
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; self-reported",
+   "sources": [
+    {
+     "name": "taopill.ai (team dashboard)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "SubConnect Revenue Index (first edition)",
+     "url": "https://cryptobriefing.com/bittensor-subnets-annualized-revenue/",
+     "date": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "netuid": 64,
+   "name": "Chutes",
+   "category": "Inference",
+   "run_rate": 4500000,
+   "share": 0.0655,
+   "basis": "estimate",
+   "basis_date": "2026-09-01",
+   "confidence": "Low",
+   "reported": null,
+   "onchain": 446000,
+   "estimate": 4500000,
+   "estimate_range": [
+    4000000,
+    5000000
+   ],
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Range from the late-August index",
+   "sources": [
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "SubConnect Revenue Index (first edition)",
+     "url": "https://cryptobriefing.com/bittensor-subnets-annualized-revenue/",
+     "date": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "netuid": 8,
+   "name": "Vanta",
+   "category": "Trading",
+   "run_rate": 2600000,
+   "share": 0.0378,
+   "basis": "onchain",
+   "basis_date": "2026-12-16",
+   "confidence": "Medium",
+   "reported": null,
+   "onchain": 2600000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; the team does not publish revenue",
+   "sources": [
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": 28,
+   "name": "SayGM",
+   "category": "Other",
+   "run_rate": 2400000,
+   "share": 0.0349,
+   "basis": "onchain",
+   "basis_date": "2026-12-16",
+   "confidence": "Medium",
+   "reported": null,
+   "onchain": 2400000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized",
+   "sources": [
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": 53,
+   "name": "Engy",
+   "category": "Compute",
+   "run_rate": 2200000,
+   "share": 0.032,
+   "basis": "reported",
+   "basis_date": "2026-12-16",
+   "confidence": "High",
+   "reported": 2200000,
+   "onchain": 1500000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; self-reported",
+   "sources": [
+    {
+     "name": "taopill.ai (team dashboard)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": 41,
+   "name": "Almanac",
+   "category": "Prediction markets",
+   "run_rate": 1100000,
+   "share": 0.016,
+   "basis": "onchain",
+   "basis_date": "2026-12-16",
+   "confidence": "High",
+   "reported": 782000,
+   "onchain": 1100000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; self-reported",
+   "sources": [
+    {
+     "name": "taopill.ai (team dashboard)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": 93,
+   "name": "Bitcast",
+   "category": "Creator marketing",
+   "run_rate": 134000,
+   "share": 0.002,
+   "basis": "reported",
+   "basis_date": "2026-12-16",
+   "confidence": "Medium",
+   "reported": 134000,
+   "onchain": 0,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; self-reported",
+   "sources": [
+    {
+     "name": "taopill.ai (team dashboard)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": 75,
+   "name": "Hippius",
+   "category": "Storage",
+   "run_rate": 80000,
+   "share": 0.0012,
+   "basis": "onchain",
+   "basis_date": "2026-12-16",
+   "confidence": "Medium",
+   "reported": null,
+   "onchain": 80000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "Last 30 days annualized; the team does not publish revenue",
+   "sources": [
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "netuid": null,
+   "name": "Other tracked subnets",
+   "category": "Other",
+   "run_rate": 3100000,
+   "share": 0.0451,
+   "basis": "onchain",
+   "basis_date": "2026-12-16",
+   "confidence": "Medium",
+   "reported": null,
+   "onchain": 3100000,
+   "estimate": null,
+   "estimate_range": null,
+   "gamma_run_rate": null,
+   "change_30d": null,
+   "note": "About 30 smaller subnets; the $28.8M on-chain total minus the rows above",
+   "sources": [
+    {
+     "name": "taopill.ai (buybacks and Gamma)",
+     "url": "https://taopill.ai/",
+     "date": "2026-12-16"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "name": "Compute and inference",
+   "run_rate": 59300000,
+   "share": 0.8629973513403382
+  },
+  {
+   "name": "Finance and prediction",
+   "run_rate": 3700000,
+   "share": 0.05384637773961638
+  },
+  {
+   "name": "Media and marketing",
+   "run_rate": 134000,
+   "share": 0.0019501120586779986
+  },
+  {
+   "name": "Data and storage",
+   "run_rate": 80000,
+   "share": 0.0011642460051808946
+  },
+  {
+   "name": "Other",
+   "run_rate": 5500000,
+   "share": 0.08004191285618652
+  }
+ ],
+ "gamma": {
+  "collected": false,
+  "in_total": false,
+  "subnets_with_run_rate": 0
+ },
+ "sources": [
+  {
+   "name": "taopill.ai (team dashboard)",
+   "url": "https://taopill.ai/"
+  },
+  {
+   "name": "SubConnect Revenue Index (first edition)",
+   "url": "https://cryptobriefing.com/bittensor-subnets-annualized-revenue/"
+  },
+  {
+   "name": "SubConnect Revenue Index",
+   "url": "https://cryptobriefing.com/bittensor-revenue-run-rate-70m/"
+  }
+ ]
+}
