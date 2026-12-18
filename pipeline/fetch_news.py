@@ -24,6 +24,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,6 +46,7 @@ KEEP_DAYS = _get("NEWS_KEEP_DAYS", 45)
 MAX_ITEMS = _get("NEWS_MAX_ITEMS", 80)
 MAX_AGE_NEW_DAYS = _get("NEWS_MAX_AGE_NEW_DAYS", 30)   # older stories found for the first time are skipped
 TIMEOUT = _get("NEWS_TIMEOUT_SECONDS", 20)
+GDELT_WAIT = _get("NEWS_GDELT_WAIT_SECONDS", 10.0)
 UA = "taoindex-bot/1.0 (+https://taoindex.app; https://github.com/Doncoin1999/taoindex)"
 
 # Subnet names to recognise in headlines, besides "SN64" or "subnet 64".
@@ -97,7 +99,11 @@ def outlet(domain: str) -> str:
 
 def read_gdelt(session, src: dict, now: datetime, names: dict[int, str]) -> list[dict]:
     """GDELT's free news search: headline, address and date, no excerpt."""
-    r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA})
+    for attempt in range(4):
+        r = session.get(src["url"], timeout=TIMEOUT, headers={"User-Agent": UA})
+        if r.status_code != 429:
+            break
+        time.sleep(GDELT_WAIT * (attempt + 1))   # GDELT allows one request every 5 seconds per address
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     try:
