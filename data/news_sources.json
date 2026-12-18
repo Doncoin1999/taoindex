@@ -1,13 +1,18 @@
 [
- {"name": "Cointelegraph", "url": "https://cointelegraph.com/rss", "kind": "media"},
+ {"name": "Cointelegraph", "url": "https://cointelegraph.com/rss/tag/bittensor", "kind": "media", "filter": false},
+ {"name": "Crypto Briefing", "url": "https://cryptobriefing.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "CryptoSlate", "url": "https://cryptoslate.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "CoinTurk", "url": "https://en.coin-turk.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "Bitcoin.com News", "url": "https://news.bitcoin.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "crypto.news", "url": "https://crypto.news/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "AMBCrypto", "url": "https://ambcrypto.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "CoinGape", "url": "https://coingape.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "BeInCrypto", "url": "https://beincrypto.com/tag/bittensor/feed/", "kind": "media", "filter": false},
+ {"name": "Own Your Mind", "url": "https://buttondown.com/ownyourmind/rss", "kind": "media", "filter": false},
  {"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "kind": "media"},
  {"name": "Decrypt", "url": "https://decrypt.co/feed", "kind": "media"},
  {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "kind": "media"},
- {"name": "Crypto Briefing", "url": "https://cryptobriefing.com/feed/", "kind": "media"},
  {"name": "Blockworks", "url": "https://blockworks.co/feed", "kind": "media"},
- {"name": "CryptoSlate", "url": "https://cryptoslate.com/feed/", "kind": "media"},
- {"name": "CoinTurk", "url": "https://en.coin-turk.com/feed/", "kind": "media"},
- {"name": "Bitcoin.com News", "url": "https://news.bitcoin.com/feed/", "kind": "media"},
  {"name": "Subtensor releases", "url": "https://github.com/opentensor/subtensor/releases.atom", "kind": "release", "title": "Subtensor {title} released"},
  {"name": "Bittensor SDK releases", "url": "https://github.com/opentensor/bittensor/releases.atom", "kind": "release", "title": "Bittensor SDK {title} released"}
 ]

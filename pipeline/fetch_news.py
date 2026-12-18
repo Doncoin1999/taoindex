@@ -2,9 +2,10 @@
 """Collect Bittensor news for the app's news feed and write site/data/news.json.
 
 Each run (every two hours on GitHub Actions):
-  1. reads the RSS and Atom feeds listed in data/news_sources.json: crypto media, and the
-     release pages of the Bittensor code repositories,
-  2. keeps stories that mention Bittensor (media feeds) or every release (code feeds),
+  1. reads the RSS and Atom feeds listed in data/news_sources.json: the Bittensor tag pages of
+     crypto news sites, general crypto feeds, and the release pages of the Bittensor code,
+  2. keeps every story from a Bittensor tag feed, stories that mention Bittensor from general
+     feeds, and every code release; price-prediction pieces are left out,
   3. sorts each story into Protocol, Subnets, Markets, Research or Ecosystem and tags the subnets
      it names,
   4. folds the same story from several publishers into one, keeping the first report,
@@ -42,7 +43,7 @@ OUTPUT_FILE = ROOT / _get("NEWS_OUTPUT_FILE", "site/data/news.json")
 REVENUE_FILE = ROOT / "data/revenue_observations.csv"
 KEEP_DAYS = _get("NEWS_KEEP_DAYS", 45)
 MAX_ITEMS = _get("NEWS_MAX_ITEMS", 80)
-MAX_AGE_NEW_DAYS = _get("NEWS_MAX_AGE_NEW_DAYS", 14)   # older stories found for the first time are skipped
+MAX_AGE_NEW_DAYS = _get("NEWS_MAX_AGE_NEW_DAYS", 30)   # older stories found for the first time are skipped
 TIMEOUT = _get("NEWS_TIMEOUT_SECONDS", 20)
 UA = "taoindex-bot/1.0 (+https://taoindex.app; https://github.com/Doncoin1999/taoindex)"
 
@@ -94,7 +95,10 @@ def read_source(session, src: dict, now: datetime, names: dict[int, str]) -> lis
             continue
         body = e.get("summary") or (e.get("content") or [{}])[0].get("value", "")
         summary = news.excerpt(body)
-        if kind == "media" and not news.is_relevant(title, news.clean(body)[:600]):
+        if kind == "media" and news.skip(title):
+            continue
+        # Feeds of a "bittensor" tag are relevant by definition; general feeds are filtered.
+        if kind == "media" and src.get("filter", True) and not news.is_relevant(title, news.clean(body)[:600]):
             continue
         if kind == "release":
             title = src.get("title", "{title}").format(title=title)

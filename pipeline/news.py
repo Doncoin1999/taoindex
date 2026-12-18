@@ -14,6 +14,9 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 # A story counts as Bittensor news if its headline or excerpt names Bittensor, or its headline says TAO.
 STRONG = re.compile(r"\bbittensor\b|\bsubtensor\b|\bopentensor\b|\bdtao\b|\$TAO\b", re.I)
 UPPER_TAO = re.compile(r"\bTAO\b")   # bare TAO only counts in capitals, so "Tao" in names does not
+# Price-prediction pieces are left out: they say little about what is happening.
+SKIP = re.compile(r"price prediction|price forecast|prediction 20\d\d|predictions? for|could (?:reach|hit|soar to) \$|"
+                  r"will .{0,30}(?:reach|hit) \$|\bto \$\d[\d,.]*k? by\b", re.I)
 
 CATEGORIES = [
     ("Protocol", r"subtensor|runtime|upgrade|hard fork|release|halving|emission|governance|multisig|validator|"
@@ -60,6 +63,10 @@ def is_relevant(title: str, summary: str) -> bool:
         return True
     # A bare "TAO" counts only in capitals and only in the headline, where it is rarely anything else.
     return bool(UPPER_TAO.search(title))
+
+
+def skip(title: str) -> bool:
+    return bool(SKIP.search(title))
 
 
 def category(title: str, summary: str, kind: str = "media") -> str:

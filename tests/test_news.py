@@ -83,6 +83,11 @@ class Pure(unittest.TestCase):
         self.assertEqual(news.category("Bittensor hires a new head of growth", ""), "Ecosystem")
         self.assertEqual(news.subnet_tags("SN64 and subnet 4 grow; Lium too", {51: "Lium"}), [4, 51, 64])
 
+    def test_price_predictions_are_skipped(self):
+        self.assertTrue(news.skip("Bittensor (TAO) price prediction 2027"))
+        self.assertTrue(news.skip("Analyst says TAO could reach $1,000"))
+        self.assertFalse(news.skip("TAO price jumps 12% as staking ETF filing lands"))
+
     def test_excerpt_and_url(self):
         self.assertEqual(news.excerpt("<p>a &amp; b</p>"), "a & b")
         self.assertTrue(news.excerpt("word " * 100).endswith("…"))
