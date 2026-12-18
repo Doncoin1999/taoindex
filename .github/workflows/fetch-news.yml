@@ -4,8 +4,9 @@ on:
   schedule:
     - cron: "35 */2 * * *"   # every two hours
   push:
-    paths:                    # also when you change the list of news sources
+    paths:                    # also when the sources or the hand-picked stories change
       - "data/news_sources.json"
+      - "data/news_manual.json"
   workflow_dispatch:
 
 permissions:
