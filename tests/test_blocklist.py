@@ -32,3 +32,12 @@ class Blocklist(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TemporaryOutageTest(unittest.TestCase):
+    def test_outages_are_temporary(self):
+        import fetch_x
+        self.assertTrue(fetch_x.is_temporary(["desearch: Desearch /twitter returned 503: X search is temporarily unavailable"]))
+        self.assertTrue(fetch_x.is_temporary(["desearch: Desearch could not be reached: Read timed out."]))
+        self.assertFalse(fetch_x.is_temporary(["desearch: Desearch /twitter returned 402: no balance"]))
+        self.assertFalse(fetch_x.is_temporary(["desearch: DESEARCH_API_KEY is not set"]))

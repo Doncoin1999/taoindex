@@ -175,9 +175,22 @@ def main(argv=None) -> int:
         names.append(config.FALLBACK_PROVIDER)
 
     _, log = run(names, dry_run=args.dry_run)
-    # A failed fetch still publishes the best stored posts, but the run is marked as failed
-    # so that GitHub sends the repository owner an email.
+    # A failed fetch still publishes the best stored posts. Short outages at the search
+    # service (timeouts, 5xx answers) only give a warning; anything else, such as a wrong
+    # key or an empty balance, marks the run as failed so that GitHub sends an email.
+    if log["failed"] and is_temporary(log["notes"]):
+        print("::warning::The X search service was briefly unavailable; kept the stored posts.")
+        return 0
     return 1 if log["failed"] else 0
+
+
+TEMPORARY = ("could not be reached", "timed out", "returned 500", "returned 502",
+             "returned 503", "returned 504", "temporarily unavailable")
+
+
+def is_temporary(notes) -> bool:
+    errors = [n for n in notes if "desearch" in n.lower() or "sn13" in n.lower()]
+    return bool(errors) and all(any(t in n.lower() for t in TEMPORARY) for n in errors)
 
 
 if __name__ == "__main__":
