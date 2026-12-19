@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T05:08:00Z",
+  "generated": "2026-12-19T12:00:36Z",
   "window_hours": 24,
   "source": "desearch",
   "posts": [
@@ -21,22 +21,6 @@
     },
     {
       "rank": 2,
-      "id": "2133816098986377676",
-      "url": "https://x.com/coingecko/status/2133816098986377676",
-      "name": "Coingecko",
-      "handle": "coingecko",
-      "verified": true,
-      "text": "INSIGHT: $TAO is now up 11.8% this week after Coinbase launched TAO staking and Bittensor began burning about 1,000 tokens a day, slowing its supply growth by roughly 28%. https://t.co/moQ4Y9xMSN",
-      "created_at": "2026-12-18T06:46:17Z",
-      "views": 45710,
-      "views_estimated": false,
-      "likes": 627,
-      "reposts": 74,
-      "replies": 41,
-      "also": 0
-    },
-    {
-      "rank": 3,
       "id": "2133939217000456434",
       "url": "https://x.com/QuintenFrancois/status/2133939217000456434",
       "name": "Quinten",
@@ -52,7 +36,7 @@
       "also": 0
     },
     {
-      "rank": 4,
+      "rank": 3,
       "id": "2133931073675403481",
       "url": "https://x.com/scottmelker/status/2133931073675403481",
       "name": "The Wolf Of All Streets",
@@ -65,6 +49,22 @@
       "likes": 239,
       "reposts": 30,
       "replies": 12,
+      "also": 0
+    },
+    {
+      "rank": 4,
+      "id": "2133945189987459529",
+      "url": "https://x.com/JesusMartinez/status/2133945189987459529",
+      "name": "Jesus Martinez",
+      "handle": "JesusMartinez",
+      "verified": true,
+      "text": "For the first time, Bittensor is gearing its entire ecosystem toward driving the price of $TAO higher. Co-founder @const_reborn points to Hyperliquid as the model. His plan for 2027 would reward subnets for bringing new money into Bittensor. https://t.co/CYmf6WGiSM",
+      "created_at": "2026-12-18T15:19:14Z",
+      "views": 2727,
+      "views_estimated": false,
+      "likes": 88,
+      "reposts": 14,
+      "replies": 3,
       "also": 0
     }
   ]
