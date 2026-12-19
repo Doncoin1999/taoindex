@@ -92,3 +92,46 @@ class PostXTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OAuth2Test(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.index = self.dir / "index.json"
+        self.index.write_text(json.dumps(INDEX))
+        self.log = self.dir / "x_posts.csv"
+        self.token = self.dir / "x_token.enc"
+        self.env = {"X_CLIENT_ID": "cid", "X_CLIENT_SECRET": "csecret", "X_REFRESH_TOKEN": "r0"}
+
+    def session(self, refreshed):
+        test = self
+
+        class S:
+            calls = []
+
+            def post(self, url, json=None, headers=None, timeout=None, files=None, data=None):
+                self.calls.append((url, data or json, headers))
+                r = FakeResponse()
+                if "oauth2/token" in url:
+                    test.assertEqual(data["refresh_token"], test.expected)
+                    r.status_code = 200
+                    r.json = lambda: {"access_token": "a1", "refresh_token": refreshed}
+                return r
+        return S()
+
+    def test_refresh_token_rotates_and_is_encrypted(self):
+        self.expected = "r0"
+        s = self.session("r1")
+        res = post_x.run(now=NOW, env=self.env, session=s, index_file=self.index, log_file=self.log,
+                         image_file=None, token_file=self.token)
+        self.assertEqual(res, "posted")
+        self.assertEqual(s.calls[-1][2]["Authorization"], "Bearer a1")
+        self.assertNotIn(b"r1", self.token.read_bytes())
+        self.assertEqual(post_x.load_refresh_token(self.env, self.token), "r1")
+        # The next day uses the stored token, not the old secret.
+        self.expected = "r1"
+        self.log.unlink()
+        s2 = self.session("r2")
+        post_x.run(now=NOW, env=self.env, session=s2, index_file=self.index, log_file=self.log,
+                   image_file=None, token_file=self.token)
+        self.assertEqual(post_x.load_refresh_token(self.env, self.token), "r2")

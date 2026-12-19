@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HAS_X_KEYS: ${{ secrets.X_API_KEY != '' }}
+      HAS_X_KEYS: ${{ secrets.X_CLIENT_ID != '' || secrets.X_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +32,9 @@ jobs:
           python pipeline/snap_front.py https://taoindex.app/ front.jpg
       - name: Post today's TAOindex
         env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
@@ -40,12 +43,14 @@ jobs:
           X_POST_UNTIL: ${{ vars.X_POST_UNTIL }}
           X_POST_LINK: ${{ vars.X_POST_LINK }}
         run: python pipeline/post_x.py
-      - name: Remember the post
+      - name: Remember the post and the new X sign-in token
+        if: always()
         run: |
-          [ -f data/x_posts.csv ] || exit 0
+          [ -f data/x_posts.csv ] || [ -f data/x_token.enc ] || exit 0
           git config user.name "taoindex-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/x_posts.csv
+          [ -f data/x_posts.csv ] && git add data/x_posts.csv
+          [ -f data/x_token.enc ] && git add data/x_token.enc
           git diff --cached --quiet && exit 0
           git commit -m "X: daily TAOindex post"
           git pull --rebase --autostash origin main

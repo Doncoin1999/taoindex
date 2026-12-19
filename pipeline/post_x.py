@@ -1,8 +1,12 @@
 """Posts the day's TAOindex on X, once a day, for a fixed period.
 
-Needs four GitHub Secrets from an X developer app with Read and Write access:
-X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET.
-Without them the job does nothing. X charges per post (pay-per-use credits).
+Signs in to X one of two ways:
+- OAuth 2.0 (apps created from December 2026): GitHub Secrets X_CLIENT_ID, X_CLIENT_SECRET
+  and X_REFRESH_TOKEN. Get the refresh token once with pipeline/x_auth.py on your own computer.
+  X gives a new refresh token on every use; the job keeps it encrypted in data/x_token.enc,
+  locked with a key made from X_CLIENT_SECRET, so it never appears in readable form.
+- OAuth 1.0a (older apps): X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET.
+Without either set the job does nothing. X charges per post (pay-per-use credits).
 
 Settings (environment variables, all optional):
   X_POST_FROM / X_POST_UNTIL  first and last day to post, YYYY-MM-DD (UTC)
@@ -30,6 +34,8 @@ POST_URL = "https://api.x.com/2/tweets"
 MEDIA_URL = "https://api.x.com/2/media/upload"
 MEDIA_URL_V1 = "https://upload.twitter.com/1.1/media/upload.json"
 IMAGE_FILE = ROOT / "front.jpg"
+TOKEN_URL = "https://api.x.com/2/oauth2/token"
+TOKEN_FILE = ROOT / "data" / "x_token.enc"
 DEFAULT_FROM = "2026-12-19"
 DEFAULT_UNTIL = "2027-01-18"   # 30 days from Dec 20
 
@@ -100,11 +106,64 @@ def oauth_header(method, url, key, secret, token, token_secret, nonce=None, ts=N
     return "OAuth " + ", ".join(f'{_pct(k)}="{_pct(v)}"' for k, v in sorted(params.items()))
 
 
+def _fernet(client_secret):
+    from cryptography.fernet import Fernet
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(client_secret.encode()).digest()))
+
+
+def load_refresh_token(env, token_file=TOKEN_FILE):
+    """The newest refresh token: the encrypted file if it opens, otherwise the GitHub Secret."""
+    path = Path(token_file)
+    if path.exists():
+        try:
+            return _fernet(env["X_CLIENT_SECRET"]).decrypt(path.read_bytes()).decode()
+        except Exception as e:
+            print(f"::warning::Could not open {path.name} ({type(e).__name__}); using X_REFRESH_TOKEN.")
+    return env.get("X_REFRESH_TOKEN", "")
+
+
+def save_refresh_token(env, token, token_file=TOKEN_FILE):
+    Path(token_file).write_bytes(_fernet(env["X_CLIENT_SECRET"]).encrypt(token.encode()))
+
+
+def oauth2_access_token(session, env, token_file=TOKEN_FILE):
+    """Swaps the refresh token for a short-lived access token and stores the new refresh token."""
+    refresh = load_refresh_token(env, token_file)
+    if not refresh:
+        raise SystemExit("::error::No X refresh token. Run pipeline/x_auth.py and save X_REFRESH_TOKEN.")
+    basic = base64.b64encode(f"{env['X_CLIENT_ID']}:{env['X_CLIENT_SECRET']}".encode()).decode()
+    r = session.post(TOKEN_URL, data={"grant_type": "refresh_token", "refresh_token": refresh,
+                                      "client_id": env["X_CLIENT_ID"]},
+                     headers={"Authorization": f"Basic {basic}",
+                              "Content-Type": "application/x-www-form-urlencoded"}, timeout=30)
+    if r.status_code != 200:
+        raise SystemExit(f"::error::X refused the refresh token ({r.status_code}): {r.text[:300]}. "
+                         "Run pipeline/x_auth.py again and update X_REFRESH_TOKEN.")
+    body = r.json()
+    if body.get("refresh_token"):
+        save_refresh_token(env, body["refresh_token"], token_file)
+    return body["access_token"]
+
+
+class Auth:
+    """Gives the Authorization header for a request, for either way of signing in."""
+
+    def __init__(self, creds=None, bearer=None):
+        self.creds, self.bearer = creds, bearer
+
+    def header(self, method, url):
+        if self.bearer:
+            return f"Bearer {self.bearer}"
+        return oauth_header(method, url, *self.creds)
+
+
 def upload_image(session, creds, path):
     """Uploads the front page picture. Returns a media id, or None if X refuses it."""
     data = Path(path).read_bytes()
-    for url, field in ((MEDIA_URL, "id"), (MEDIA_URL_V1, "media_id_string")):
-        auth = oauth_header("POST", url, *creds)
+    auth_obj = creds if isinstance(creds, Auth) else Auth(creds=creds)
+    endpoints = [(MEDIA_URL, "id")] + ([] if auth_obj.bearer else [(MEDIA_URL_V1, "media_id_string")])
+    for url, field in endpoints:
+        auth = auth_obj.header("POST", url)
         try:
             r = session.post(url, files={"media": ("front.jpg", data, "image/jpeg")},
                              data={"media_category": "tweet_image"},
@@ -122,7 +181,7 @@ def upload_image(session, creds, path):
 
 
 def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FILE, dry_run=False,
-        image_file=IMAGE_FILE):
+        image_file=IMAGE_FILE, token_file=TOKEN_FILE):
     env = os.environ if env is None else env
     now = now or datetime.now(timezone.utc)
     today = now.date().isoformat()
@@ -132,7 +191,8 @@ def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FI
         print(f"Outside the posting period {start} to {end}; nothing to do.")
         return "outside"
     creds = [env.get(k, "") for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")]
-    if not all(creds) and not dry_run:
+    use_oauth2 = bool(env.get("X_CLIENT_ID") and env.get("X_CLIENT_SECRET"))
+    if not use_oauth2 and not all(creds) and not dry_run:
         print("::notice::X keys are not set, so nothing was posted.")
         return "no-keys"
     if already_posted(today, log_file):
@@ -147,16 +207,17 @@ def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FI
     if dry_run:
         return "dry-run"
     session = session or requests.Session()
+    auth = Auth(bearer=oauth2_access_token(session, env, token_file)) if use_oauth2 else Auth(creds=creds)
     payload = {"text": text}
     if image_file and Path(image_file).exists():
-        media_id = upload_image(session, creds, image_file)
+        media_id = upload_image(session, auth, image_file)
         if media_id:
             payload["media"] = {"media_ids": [media_id]}
         else:
             print("::warning::Posting without the picture.")
-    auth = oauth_header("POST", POST_URL, *creds)
     r = session.post(POST_URL, json=payload,
-                     headers={"Authorization": auth, "Content-Type": "application/json"}, timeout=30)
+                     headers={"Authorization": auth.header("POST", POST_URL),
+                              "Content-Type": "application/json"}, timeout=30)
     if r.status_code not in (200, 201):
         print(f"::error::X answered {r.status_code}: {r.text[:300]}")
         raise SystemExit(1)
