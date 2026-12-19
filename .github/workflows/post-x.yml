@@ -15,13 +15,21 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      HAS_X_KEYS: ${{ secrets.X_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt playwright
+      - name: Take a picture of the front page
+        if: env.HAS_X_KEYS == 'true'
+        continue-on-error: true
+        run: |
+          python -m playwright install --with-deps chromium
+          python pipeline/snap_front.py https://taoindex.app/ front.jpg
       - name: Post today's TAOindex
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}

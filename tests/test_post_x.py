@@ -28,8 +28,12 @@ class FakeSession:
     def __init__(self):
         self.calls = []
 
-    def post(self, url, json=None, headers=None, timeout=None):
+    def post(self, url, json=None, headers=None, timeout=None, files=None, data=None):
         self.calls.append((url, json, headers))
+        if "media" in url:
+            r = FakeResponse()
+            r.json = lambda: {"data": {"id": "m1"}}
+            return r
         return FakeResponse()
 
 
@@ -42,7 +46,8 @@ class PostXTest(unittest.TestCase):
 
     def go(self, env, now=NOW):
         s = FakeSession()
-        res = post_x.run(now=now, env=env, session=s, index_file=self.index, log_file=self.log)
+        res = post_x.run(now=now, env=env, session=s, index_file=self.index, log_file=self.log,
+                         image_file=getattr(self, "image", None))
         return res, s
 
     def test_text(self):
@@ -62,9 +67,17 @@ class PostXTest(unittest.TestCase):
         self.assertEqual(res, "done")
         self.assertEqual(s.calls, [])
 
+    def test_attaches_picture(self):
+        self.image = self.dir / "front.jpg"
+        self.image.write_bytes(b"jpeg")
+        res, s = self.go(KEYS)
+        self.assertEqual(res, "posted")
+        self.assertIn("media/upload", s.calls[0][0])
+        self.assertEqual(s.calls[1][1]["media"], {"media_ids": ["m1"]})
+
     def test_no_keys_and_period_and_stale(self):
         self.assertEqual(self.go({})[0], "no-keys")
-        self.assertEqual(self.go(KEYS, now=datetime(2027, 1, 16, 12, tzinfo=timezone.utc))[0], "outside")
+        self.assertEqual(self.go(KEYS, now=datetime(2027, 1, 19, 12, tzinfo=timezone.utc))[0], "outside")
         self.assertEqual(self.go(KEYS, now=datetime(2026, 12, 21, 12, tzinfo=timezone.utc))[0], "stale")
 
     def test_signature_matches_known_example(self):

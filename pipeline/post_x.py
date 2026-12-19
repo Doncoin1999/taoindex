@@ -27,8 +27,11 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX_FILE = ROOT / "site" / "data" / "index.json"
 LOG_FILE = ROOT / "data" / "x_posts.csv"
 POST_URL = "https://api.x.com/2/tweets"
+MEDIA_URL = "https://api.x.com/2/media/upload"
+MEDIA_URL_V1 = "https://upload.twitter.com/1.1/media/upload.json"
+IMAGE_FILE = ROOT / "front.jpg"
 DEFAULT_FROM = "2026-12-19"
-DEFAULT_UNTIL = "2027-01-15"   # 28 days
+DEFAULT_UNTIL = "2027-01-18"   # 30 days from Dec 20
 
 
 def change(n):
@@ -97,7 +100,29 @@ def oauth_header(method, url, key, secret, token, token_secret, nonce=None, ts=N
     return "OAuth " + ", ".join(f'{_pct(k)}="{_pct(v)}"' for k, v in sorted(params.items()))
 
 
-def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FILE, dry_run=False):
+def upload_image(session, creds, path):
+    """Uploads the front page picture. Returns a media id, or None if X refuses it."""
+    data = Path(path).read_bytes()
+    for url, field in ((MEDIA_URL, "id"), (MEDIA_URL_V1, "media_id_string")):
+        auth = oauth_header("POST", url, *creds)
+        try:
+            r = session.post(url, files={"media": ("front.jpg", data, "image/jpeg")},
+                             data={"media_category": "tweet_image"},
+                             headers={"Authorization": auth}, timeout=60)
+        except Exception as e:  # network trouble: try the other endpoint
+            print(f"::warning::Image upload to {url} failed: {e}")
+            continue
+        if r.status_code in (200, 201, 202):
+            body = r.json()
+            media_id = (body.get("data") or {}).get(field) or body.get(field)
+            if media_id:
+                return str(media_id)
+        print(f"::warning::Image upload to {url} answered {r.status_code}: {r.text[:200]}")
+    return None
+
+
+def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FILE, dry_run=False,
+        image_file=IMAGE_FILE):
     env = os.environ if env is None else env
     now = now or datetime.now(timezone.utc)
     today = now.date().isoformat()
@@ -122,8 +147,15 @@ def run(now=None, env=None, session=None, index_file=INDEX_FILE, log_file=LOG_FI
     if dry_run:
         return "dry-run"
     session = session or requests.Session()
+    payload = {"text": text}
+    if image_file and Path(image_file).exists():
+        media_id = upload_image(session, creds, image_file)
+        if media_id:
+            payload["media"] = {"media_ids": [media_id]}
+        else:
+            print("::warning::Posting without the picture.")
     auth = oauth_header("POST", POST_URL, *creds)
-    r = session.post(POST_URL, json={"text": text},
+    r = session.post(POST_URL, json=payload,
                      headers={"Authorization": auth, "Content-Type": "application/json"}, timeout=30)
     if r.status_code not in (200, 201):
         print(f"::error::X answered {r.status_code}: {r.text[:300]}")
