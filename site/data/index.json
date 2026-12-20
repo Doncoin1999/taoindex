@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-19T05:14:57Z",
- "date": "2026-12-19",
- "next_update": "2026-12-20T00:20:00Z",
+ "generated": "2026-12-20T05:03:25Z",
+ "date": "2026-12-20",
+ "next_update": "2026-12-21T00:20:00Z",
  "method": "v2",
- "value": 26,
+ "value": 27,
  "zone": "Fear",
- "yesterday": 20,
- "week": 19,
+ "yesterday": 26,
+ "week": 18,
  "coverage": 0.93,
  "groups": [
   {
@@ -21,21 +21,21 @@
    "name": "TAO market",
    "w": 30,
    "w_used": 32.3,
-   "s": 50
+   "s": 52
   },
   {
    "k": "net",
    "name": "Bittensor network",
    "w": 25,
    "w_used": 26.9,
-   "s": 6
+   "s": 7
   },
   {
    "k": "social",
    "name": "Social",
    "w": 10,
    "w_used": 3.2,
-   "s": 20
+   "s": 21
   }
  ],
  "components": [
@@ -45,10 +45,10 @@
    "name": "Crypto Fear & Greed",
    "w": 20,
    "w_used": 21.5,
-   "s": 12,
+   "s": 13,
    "days": null,
-   "reading": "12 of 100",
-   "reading_date": "2026-12-19",
+   "reading": "13 of 100",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "The market-wide crypto index, led by Bitcoin, used as it is",
    "credit": "Data: Alternative.me",
@@ -62,8 +62,8 @@
    "w_used": 16.1,
    "s": 28,
    "days": 364,
-   "reading": "VIX 17.4, DVOL 67.5",
-   "reading_date": "2026-12-19",
+   "reading": "VIX 17.4, DVOL 68.6",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "Stock market volatility (VIX, Cboe) and Bitcoin options volatility (DVOL, Deribit); high volatility means risk-off"
   },
@@ -73,10 +73,10 @@
    "name": "TAO momentum",
    "w": 12,
    "w_used": 12.9,
-   "s": 31,
-   "days": 276,
-   "reading": "-10.8% against its averages",
-   "reading_date": "2026-12-19",
+   "s": 35,
+   "days": 277,
+   "reading": "-9.4% against its averages",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "TAO price against its 30- and 90-day averages (CoinGecko)"
   },
@@ -87,9 +87,9 @@
    "w": 8,
    "w_used": 8.6,
    "s": 87,
-   "days": 335,
-   "reading": "+21.0% against Bitcoin in 30 days",
-   "reading_date": "2026-12-19",
+   "days": 336,
+   "reading": "+21.2% against Bitcoin in 30 days",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "How TAO has done against Bitcoin over 30 days (CoinGecko)"
   },
@@ -99,10 +99,10 @@
    "name": "Derivatives",
    "w": 10,
    "w_used": 10.8,
-   "s": 44,
+   "s": 45,
    "days": 364,
-   "reading": "funding +7.8% a year",
-   "reading_date": "2026-12-19",
+   "reading": "funding +7.9% a year",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "Funding rate on the TAO perpetual at Hyperliquid, 7-day average; high funding means traders pay to be long"
   },
@@ -114,8 +114,8 @@
    "w_used": 10.8,
    "s": 5,
    "days": 364,
-   "reading": "24.3% of stake in subnet tokens",
-   "reading_date": "2026-12-19",
+   "reading": "24.2% of stake in subnet tokens",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "Share of staked TAO in subnet tokens rather than root (TaoMarketCap)"
   },
@@ -125,10 +125,10 @@
    "name": "Capital flow",
    "w": 10,
    "w_used": 10.8,
-   "s": 2,
-   "days": 359,
-   "reading": "-3.0% in 7 days",
-   "reading_date": "2026-12-19",
+   "s": 3,
+   "days": 360,
+   "reading": "-2.9% in 7 days",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "Change in TAO held by subnet pools over 7 days (TaoMarketCap)"
   },
@@ -141,7 +141,7 @@
    "s": 18,
    "days": null,
    "reading": "18% of subnets up over 7 days",
-   "reading_date": "2026-12-19",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "Share of active subnets whose token price rose over 7 days (TaoMarketCap)"
   },
@@ -164,20 +164,15 @@
    "name": "Attention",
    "w": 3,
    "w_used": 3.2,
-   "s": 20,
-   "days": 361,
-   "reading": "$99M traded a day",
-   "reading_date": "2026-12-19",
+   "s": 21,
+   "days": 362,
+   "reading": "$101M traded a day",
+   "reading_date": "2026-12-20",
    "status": "ok",
    "src": "TAO trading volume against normal, 7-day average (CoinGecko)"
   }
  ],
  "history": [
-  {
-   "date": "2026-09-21",
-   "value": 65,
-   "backfilled": true
-  },
   {
    "date": "2026-09-22",
    "value": 72,
@@ -621,6 +616,11 @@
   {
    "date": "2026-12-19",
    "value": 26,
+   "backfilled": false
+  },
+  {
+   "date": "2026-12-20",
+   "value": 27,
    "backfilled": false
   }
  ],
