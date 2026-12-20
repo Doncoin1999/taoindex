@@ -2,7 +2,12 @@ name: Post TAOindex on X
 
 on:
   schedule:
-    - cron: "5 12 * * *"     # once a day at 12:05 UTC (13:05 in Oslo)
+    # Posts once a day. GitHub often starts scheduled jobs hours late or skips them,
+    # so there are backup times; a run after the day's post does nothing.
+    - cron: "5 12 * * *"     # 13:05 in Oslo
+    - cron: "35 13 * * *"    # backup
+    - cron: "5 16 * * *"     # backup
+    - cron: "5 19 * * *"     # backup
   workflow_dispatch:
 
 permissions:
