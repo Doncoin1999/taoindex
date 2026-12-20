@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T23:51:04Z",
+ "generated": "2026-12-20T05:33:42Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -13,8 +13,8 @@
   },
   {
    "source": "Blockonomi",
-   "ok": true,
-   "stories": 1
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "source": "Own Your Mind",
@@ -24,7 +24,7 @@
   {
    "source": "Crypto Briefing",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "Cointelegraph",
@@ -49,12 +49,12 @@
   {
    "source": "Bitcoin.com News",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 2
+   "stories": 0
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "12f634cfe3f3ae92",
+   "date": "2026-12-20T01:30:00Z",
+   "cat": "Protocol",
+   "src": "Bitcoin.com News",
+   "url": "https://news.bitcoin.com/market-updates/ai-tokens-break-from-the-pack-as-quantum-security-takes-center-stage/",
+   "title": "AI Tokens Break From the Pack as Quantum Security Takes Center Stage",
+   "sum": "AI cryptocurrencies climb 6.2% to $19.88 billion as Bittensor completes its post-quantum consensus upgrade despite persistent extreme fear.",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "d9c8bc2e7ee5503d",
    "date": "2026-12-18T22:10:44Z",
