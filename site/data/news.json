@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T05:33:42Z",
+ "generated": "2026-12-21T23:13:41Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -13,8 +13,8 @@
   },
   {
    "source": "Blockonomi",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "stories": 1
   },
   {
    "source": "Own Your Mind",
@@ -44,12 +44,12 @@
   {
    "source": "The Block",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "Bitcoin.com News",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "CoinTurk",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "ec1fcc81a58e276d",
+   "date": "2026-12-21T22:15:10Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v601",
+   "title": "Subtensor Runtime 601 released",
+   "sum": "What's Changed Release 601: locked buy-long collateral and tunable fees by @unarbos in #3519 CI: runner classes and shorter pull-request critical paths by @UnArbosFive in #3523…",
+   "sn": [],
+   "kind": "release"
+  },
   {
    "id": "12f634cfe3f3ae92",
    "date": "2026-12-20T01:30:00Z",
@@ -161,17 +172,6 @@
    "sum": "Bittensor can restrict transfers using legacy signatures within minutes of a governance decision, its co-founder said.",
    "sn": [],
    "kind": "media"
-  },
-  {
-   "id": "d31e35737cef1a6a",
-   "date": "2026-12-16T20:42:28Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v508",
-   "title": "Subtensor Runtime 508 released",
-   "sum": "What's Changed fix(basket): keep sell-cap live alpha in step with fund holdings by @UnArbosFour in #3492 sdk: pin nonce and mortal era when preparing offline ML-DSA requests by…",
-   "sn": [],
-   "kind": "release"
   },
   {
    "id": "3805720049bfe208",
