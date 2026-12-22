@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:13:41Z",
+ "generated": "2026-12-22T21:38:46Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -29,7 +29,7 @@
   {
    "source": "Cointelegraph",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "CoinDesk",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "1f9c2eee5c7a3975",
+   "date": "2026-12-22T21:37:57Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v602",
+   "title": "Subtensor Runtime 602 (proposed) released",
+   "sum": "Proposed runtime upgrade to spec 602 (awaiting signatures) CI has submitted its half of the 2-of-2 deployment multisig for this upgrade on finney. It executes once the sudo…",
+   "sn": [],
+   "kind": "release"
+  },
   {
    "id": "ec1fcc81a58e276d",
    "date": "2026-12-21T22:15:10Z",
@@ -139,17 +150,6 @@
    "sum": "🧑‍💻 Bittensor locks in post-quantum security for network consensus. 📈 $TAO climbs above $164 after the upgrade, still well below its previous peak. 🔒 Old wallets remain usable…",
    "sn": [],
    "kind": "media"
-  },
-  {
-   "id": "51d547c4126b2a94",
-   "date": "2026-12-18T16:03:54Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v509",
-   "title": "Subtensor Runtime 509 released",
-   "sum": "What's Changed docs: add post-quantum Bittensor guide by @UnArbosFive in #3505 docs: clarify post-quantum guide by @UnArbosFive in #3508 docs: update post-quantum guide by…",
-   "sn": [],
-   "kind": "release"
   },
   {
    "id": "60c89b81fe5eb450",
