@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:46:59Z",
+ "generated": "2026-12-25T12:35:37Z",
  "as_of": "2026-12-16",
  "currency": "USD",
  "total": {
@@ -21,11 +21,11 @@
  },
  "emissions": {
   "tao_per_day": 3600.0,
-  "tao_usd": 170.04,
+  "tao_usd": 171.72,
   "price_source": "CoinGecko",
-  "annual_value": 223432560,
-  "coverage": 0.30753798819652783,
-  "coverage_onchain": 0.12901432092081835
+  "annual_value": 225640080,
+  "coverage": 0.30452923079977634,
+  "coverage_onchain": 0.12775212630663843
  },
  "history": [
   {
