@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-24T06:07:37Z",
- "date": "2026-12-24",
- "next_update": "2026-12-25T00:20:00Z",
+ "generated": "2026-12-25T06:02:04Z",
+ "date": "2026-12-25",
+ "next_update": "2026-12-26T00:20:00Z",
  "method": "v2",
- "value": 34,
+ "value": 38,
  "zone": "Fear",
- "yesterday": 25,
- "week": 17,
+ "yesterday": 34,
+ "week": 20,
  "coverage": 0.93,
  "groups": [
   {
@@ -14,28 +14,28 @@
    "name": "Crypto climate",
    "w": 35,
    "w_used": 37.6,
-   "s": 26
+   "s": 30
   },
   {
    "k": "tao",
    "name": "TAO market",
    "w": 30,
    "w_used": 32.3,
-   "s": 59
+   "s": 56
   },
   {
    "k": "net",
    "name": "Bittensor network",
    "w": 25,
    "w_used": 26.9,
-   "s": 15
+   "s": 32
   },
   {
    "k": "social",
    "name": "Social",
    "w": 10,
    "w_used": 3.2,
-   "s": 18
+   "s": 14
   }
  ],
  "components": [
@@ -45,10 +45,10 @@
    "name": "Crypto Fear & Greed",
    "w": 20,
    "w_used": 21.5,
-   "s": 13,
+   "s": 15,
    "days": null,
-   "reading": "13 of 100",
-   "reading_date": "2026-12-24",
+   "reading": "15 of 100",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "The market-wide crypto index, led by Bitcoin, used as it is",
    "credit": "Data: Alternative.me",
@@ -60,10 +60,10 @@
    "name": "Risk-on or risk-off",
    "w": 15,
    "w_used": 16.1,
-   "s": 43,
+   "s": 50,
    "days": 364,
-   "reading": "VIX 15.7, DVOL 63.1",
-   "reading_date": "2026-12-24",
+   "reading": "VIX 14.8, DVOL 63.5",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "Stock market volatility (VIX, Cboe) and Bitcoin options volatility (DVOL, Deribit); high volatility means risk-off"
   },
@@ -73,10 +73,10 @@
    "name": "TAO momentum",
    "w": 12,
    "w_used": 12.9,
-   "s": 37,
-   "days": 281,
-   "reading": "-9.3% against its averages",
-   "reading_date": "2026-12-24",
+   "s": 34,
+   "days": 282,
+   "reading": "-10.3% against its averages",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "TAO price against its 30- and 90-day averages (CoinGecko)"
   },
@@ -86,10 +86,10 @@
    "name": "TAO against Bitcoin",
    "w": 8,
    "w_used": 8.6,
-   "s": 83,
-   "days": 340,
-   "reading": "+15.5% against Bitcoin in 30 days",
-   "reading_date": "2026-12-24",
+   "s": 79,
+   "days": 341,
+   "reading": "+12.0% against Bitcoin in 30 days",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "How TAO has done against Bitcoin over 30 days (CoinGecko)"
   },
@@ -99,10 +99,10 @@
    "name": "Derivatives",
    "w": 10,
    "w_used": 10.8,
-   "s": 67,
+   "s": 65,
    "days": 364,
-   "reading": "funding +10.5% a year",
-   "reading_date": "2026-12-24",
+   "reading": "funding +10.3% a year",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "Funding rate on the TAO perpetual at Hyperliquid, 7-day average; high funding means traders pay to be long"
   },
@@ -112,10 +112,10 @@
    "name": "Risk appetite",
    "w": 10,
    "w_used": 10.8,
-   "s": 2,
+   "s": 1,
    "days": 364,
-   "reading": "24.1% of stake in subnet tokens",
-   "reading_date": "2026-12-24",
+   "reading": "24.0% of stake in subnet tokens",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "Share of staked TAO in subnet tokens rather than root (TaoMarketCap)"
   },
@@ -125,10 +125,10 @@
    "name": "Capital flow",
    "w": 10,
    "w_used": 10.8,
-   "s": 21,
+   "s": 58,
    "days": 364,
-   "reading": "-0.6% in 7 days",
-   "reading_date": "2026-12-24",
+   "reading": "+0.3% in 7 days",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "Change in TAO held by subnet pools over 7 days (TaoMarketCap)"
   },
@@ -138,10 +138,10 @@
    "name": "Subnet breadth",
    "w": 5,
    "w_used": 5.4,
-   "s": 32,
+   "s": 40,
    "days": null,
-   "reading": "32% of subnets up over 7 days",
-   "reading_date": "2026-12-24",
+   "reading": "40% of subnets up over 7 days",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "Share of active subnets whose token price rose over 7 days (TaoMarketCap)"
   },
@@ -151,10 +151,10 @@
    "name": "Mood on X",
    "w": 7,
    "w_used": 0.0,
-   "s": 12,
-   "days": 3,
-   "reading": "+0.19 on a scale from -1 to +1",
-   "reading_date": "2026-12-23",
+   "s": 70,
+   "days": 4,
+   "reading": "+0.37 on a scale from -1 to +1",
+   "reading_date": "2026-12-25",
    "status": "building",
    "src": "Bullish against bearish words in the day's Bittensor posts, weighted by views"
   },
@@ -164,20 +164,15 @@
    "name": "Attention",
    "w": 3,
    "w_used": 3.2,
-   "s": 18,
+   "s": 14,
    "days": 364,
-   "reading": "$94M traded a day",
-   "reading_date": "2026-12-24",
+   "reading": "$89M traded a day",
+   "reading_date": "2026-12-25",
    "status": "ok",
    "src": "TAO trading volume against normal, 7-day average (CoinGecko)"
   }
  ],
  "history": [
-  {
-   "date": "2026-09-26",
-   "value": 73,
-   "backfilled": true
-  },
   {
    "date": "2026-09-27",
    "value": 74,
@@ -622,11 +617,16 @@
    "date": "2026-12-24",
    "value": 34,
    "backfilled": false
+  },
+  {
+   "date": "2026-12-25",
+   "value": 38,
+   "backfilled": false
   }
  ],
  "notes": [
   "Alternative.me: crypto_fg 400 days",
-  "Cboe VIX: vix 9344 days",
+  "Cboe VIX: vix 9345 days",
   "Deribit DVOL: dvol 401 days",
   "CoinGecko: tao_usd 365 days, tao_volume 365 days, btc_usd 365 days",
   "Hyperliquid: funding 401 days",
