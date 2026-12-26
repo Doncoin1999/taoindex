@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:38:46Z",
+ "generated": "2026-12-26T02:34:53Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "d7e170fb7b87de4f",
+   "date": "2026-12-25T23:23:15Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-ai-ecosystem-projects-challenge-deepseek-tao-trades-near-170/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-ai-ecosystem-projects-challenge-deepseek-tao-trades-near-170",
+   "title": "Bittensor AI ecosystem projects challenge DeepSeek, TAO trades near $170",
+   "sum": "🧠 Affine’s 9B parameter model in $TAO ecosystem outperformed DeepSeek R1 on math tests. 💡 Macrocosmos pretrained a 30B model using spot GPUs, matching dedicated hardware…",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "1f9c2eee5c7a3975",
    "date": "2026-12-22T21:37:57Z",
