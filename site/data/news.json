@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T02:34:53Z",
+ "generated": "2026-12-27T22:36:33Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "713e5a8e42c9ae79",
+   "date": "2026-12-27T20:03:48Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v603",
+   "title": "Subtensor Runtime 603 released",
+   "sum": "What's Changed Release train: simpler CI check, earlier srtool verification by @UnArbosFive in #3551 CI: start tests earlier and make the slowest ones faster by @UnArbosFive in…",
+   "sn": [],
+   "kind": "release"
+  },
   {
    "id": "d7e170fb7b87de4f",
    "date": "2026-12-25T23:23:15Z",
@@ -139,17 +150,6 @@
      "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     }
    ]
-  },
-  {
-   "id": "ac3417d85707d131",
-   "date": "2026-12-18T20:42:22Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v600",
-   "title": "Subtensor Runtime 600 released",
-   "sum": "What's Changed Release 600: Scale flow gate ranking by square-root pool reserve by @unarbos in #3511 Full Changelog : v509...v600",
-   "sn": [],
-   "kind": "release"
   },
   {
    "id": "214c815514fda5c2",
