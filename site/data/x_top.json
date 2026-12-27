@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T05:42:06Z",
+  "generated": "2026-12-27T13:13:02Z",
   "window_hours": 24,
   "source": "desearch",
   "posts": [
@@ -21,22 +21,6 @@
     },
     {
       "rank": 2,
-      "id": "2136794300130230466",
-      "url": "https://x.com/CryptoWizardd/status/2136794300130230466",
-      "name": "WIZZ🥷 ( beware scammers )",
-      "handle": "CryptoWizardd",
-      "verified": true,
-      "text": "Main baggs going into 2027 $ZEC $TAO $DOGE $LTC $NPC $NEAR $INJ I hold alot of other stuff also",
-      "created_at": "2026-12-26T12:00:35Z",
-      "views": 88933,
-      "views_estimated": false,
-      "likes": 974,
-      "reposts": 64,
-      "replies": 129,
-      "also": 0
-    },
-    {
-      "rank": 3,
       "id": "2136907398082138180",
       "url": "https://x.com/QuintenFrancois/status/2136907398082138180",
       "name": "Quinten",
@@ -52,7 +36,7 @@
       "also": 0
     },
     {
-      "rank": 4,
+      "rank": 3,
       "id": "2136894311967101099",
       "url": "https://x.com/AltcoinDaily/status/2136894311967101099",
       "name": "Altcoin Daily",
@@ -65,6 +49,22 @@
       "likes": 345,
       "reposts": 27,
       "replies": 65,
+      "also": 0
+    },
+    {
+      "rank": 4,
+      "id": "2136901697259642925",
+      "url": "https://x.com/coingecko/status/2136901697259642925",
+      "name": "Coingecko",
+      "handle": "coingecko",
+      "verified": true,
+      "text": "$TAO reclaims nearly all of its monthly losses after Bittensor began burning ~1,000 TAO a day and moved its validators to quantum-resistant signatures. https://t.co/RlIL2EPaoT",
+      "created_at": "2026-12-26T19:07:20Z",
+      "views": 54372,
+      "views_estimated": false,
+      "likes": 937,
+      "reposts": 114,
+      "replies": 47,
       "also": 0
     }
   ]
