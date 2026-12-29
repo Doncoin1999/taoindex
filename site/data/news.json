@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T03:10:45Z",
+ "generated": "2026-12-29T21:28:57Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -14,7 +14,7 @@
   {
    "source": "Blockonomi",
    "ok": true,
-   "stories": 1
+   "stories": 0
   },
   {
    "source": "Own Your Mind",
@@ -69,6 +69,17 @@
  ],
  "items": [
   {
+   "id": "79f157386c588655",
+   "date": "2026-12-29T19:21:47Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v604",
+   "title": "Subtensor Runtime 604 released",
+   "sum": "What's Changed grandpa: stop persisting concluded rounds by @loayei97 in #3572 Release train: send a lost devnet or testnet upgrade again by @UnArbosFive in #3579 Benchmarks: show…",
+   "sn": [],
+   "kind": "release"
+  },
+  {
    "id": "a4385bb6dc4b2db5",
    "date": "2026-12-28T09:21:31Z",
    "cat": "Ecosystem",
@@ -111,17 +122,6 @@
    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v602",
    "title": "Subtensor Runtime 602 (proposed) released",
    "sum": "Proposed runtime upgrade to spec 602 (awaiting signatures) CI has submitted its half of the 2-of-2 deployment multisig for this upgrade on finney. It executes once the sudo…",
-   "sn": [],
-   "kind": "release"
-  },
-  {
-   "id": "ec1fcc81a58e276d",
-   "date": "2026-12-21T22:15:10Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v601",
-   "title": "Subtensor Runtime 601 released",
-   "sum": "What's Changed Release 601: locked buy-long collateral and tunable fees by @unarbos in #3519 CI: runner classes and shorter pull-request critical paths by @UnArbosFive in #3523…",
    "sn": [],
    "kind": "release"
   },
