@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T12:11:15Z",
+ "generated": "2026-12-30T19:51:17Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -9,7 +9,7 @@
   {
    "source": "CryptoSlate",
    "ok": true,
-   "stories": 1
+   "stories": 2
   },
   {
    "source": "Blockonomi",
@@ -29,12 +29,12 @@
   {
    "source": "Cointelegraph",
    "ok": true,
-   "stories": 1
+   "stories": 2
   },
   {
    "source": "CoinDesk",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Decrypt",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 1
+   "stories": 2
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,78 @@
   }
  ],
  "items": [
+  {
+   "id": "041261a673a54b94",
+   "date": "2026-12-30T19:34:18Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-co-founder-pledges-full-tao-reimbursement-after-39-million-hack/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-co-founder-pledges-full-tao-reimbursement-after-39-million-hack",
+   "title": "Bittensor co-founder pledges full TAO reimbursement after $39 million hack",
+   "sum": "🚨 $39 million worth of $TAO was stolen in the latest Bittensor hack. 🕵️‍♂️ The attacker targeted a third-party wallet component, not Bittensor’s core. 📉 $TAO price plunged 13.7%…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "b068c3b8c06ccc13",
+   "date": "2026-12-30T18:25:50Z",
+   "cat": "Markets",
+   "src": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Bittensor co-founder pledges to repay users after $39M hack",
+   "sum": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
+   "sn": [],
+   "kind": "media",
+   "also": [
+    {
+     "src": "CoinDesk",
+     "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack"
+    }
+   ]
+  },
+  {
+   "id": "ce85aa475d92aa12",
+   "date": "2026-12-30T18:22:38Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v607",
+   "title": "Subtensor Runtime 607 released",
+   "sum": "Full Changelog : v606...v607 Runtime 607, built from f28fe2c and finalized on mainnet from block 9834222.",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "b3f28968995083e9",
+   "date": "2026-12-30T17:54:07Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v606",
+   "title": "Subtensor Runtime 606 released",
+   "sum": "What's Changed Release 605: mining gamma burns for registration/commitments, max subnet emission share by @IntiTechnologies in #3605 Faster pull request CI, and a release train…",
+   "sn": [],
+   "kind": "release"
+  },
+  {
+   "id": "c0d467484a3cfdf9",
+   "date": "2026-12-30T14:44:16Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-freezes-blockchain-after-36-million-tao-exploit-coinbase-suspends-trading/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-freezes-blockchain-after-36-million-tao-exploit-coinbase-suspends-trading",
+   "title": "Bittensor freezes blockchain after $36 million TAO exploit, Coinbase suspends trading",
+   "sum": "🚨 $36 million in $TAO tokens was stolen in a major exploit that forced Bittensor to halt its blockchain. 🔥 Coinbase suspended $TAO trading and staking after the incident, citing…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "352ba93d04c82499",
+   "date": "2026-12-30T12:31:34Z",
+   "cat": "Ecosystem",
+   "src": "CryptoSlate",
+   "url": "https://cryptoslate.com/bittensor-stopped-producing-blocks-but-one-wallet-kept-selling-wrapped-tao-on-ethereum/",
+   "title": "Bittensor stopped producing blocks, but one wallet kept selling Wrapped TAO on Ethereum",
+   "sum": "Etherscan shows two nearly identical transfers less than 13 minutes apart, leaving the source of the ether unclear. Read the full story on CryptoSlate Understand the crypto…",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "a7df45d5931a9c8b",
    "date": "2026-12-30T11:47:14Z",
@@ -115,17 +187,6 @@
    "kind": "media"
   },
   {
-   "id": "713e5a8e42c9ae79",
-   "date": "2026-12-27T20:03:48Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v603",
-   "title": "Subtensor Runtime 603 released",
-   "sum": "What's Changed Release train: simpler CI check, earlier srtool verification by @UnArbosFive in #3551 CI: start tests earlier and make the slowest ones faster by @UnArbosFive in…",
-   "sn": [],
-   "kind": "release"
-  },
-  {
    "id": "d7e170fb7b87de4f",
    "date": "2026-12-25T23:23:15Z",
    "cat": "Markets",
@@ -135,17 +196,6 @@
    "sum": "🧠 Affine’s 9B parameter model in $TAO ecosystem outperformed DeepSeek R1 on math tests. 💡 Macrocosmos pretrained a 30B model using spot GPUs, matching dedicated hardware…",
    "sn": [],
    "kind": "media"
-  },
-  {
-   "id": "1f9c2eee5c7a3975",
-   "date": "2026-12-22T21:37:57Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v602",
-   "title": "Subtensor Runtime 602 (proposed) released",
-   "sum": "Proposed runtime upgrade to spec 602 (awaiting signatures) CI has submitted its half of the 2-of-2 deployment multisig for this upgrade on finney. It executes once the sudo…",
-   "sn": [],
-   "kind": "release"
   },
   {
    "id": "12f634cfe3f3ae92",
