@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T21:28:57Z",
+ "generated": "2026-12-30T12:11:15Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -29,7 +29,7 @@
   {
    "source": "Cointelegraph",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "CoinDesk",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,28 @@
   }
  ],
  "items": [
+  {
+   "id": "a7df45d5931a9c8b",
+   "date": "2026-12-30T11:47:14Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-halts-block-production-after-39-million-tao-exploit-wtao-drops-77yuzde/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-halts-block-production-after-39-million-tao-exploit-wtao-drops-77yuzde",
+   "title": "Bittensor halts block production after $39 million TAO exploit, WTAO drops 77%",
+   "sum": "🚨 $39 million in TAO tokens were exploited from AI network Bittensor as block production froze. 💸 WTAO traded from $170 down to $24 within two hours after suspicious sales. 🧠…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "07f18e62cb1d956b",
+   "date": "2026-12-30T10:01:06Z",
+   "cat": "Markets",
+   "src": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+   "sum": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "79f157386c588655",
    "date": "2026-12-29T19:21:47Z",
