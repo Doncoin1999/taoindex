@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T18:03:36Z",
+ "generated": "2026-12-31T23:51:11Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -38,8 +38,8 @@
   },
   {
    "source": "Decrypt",
-   "ok": true,
-   "stories": 0
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=20)"
   },
   {
    "source": "The Block",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 2
+   "stories": 0
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "id": "9e3645876628d6ef",
+   "date": "2026-12-31T21:40:15Z",
+   "cat": "Protocol",
+   "src": "Subtensor releases",
+   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v608",
+   "title": "Subtensor Runtime 608 released",
+   "sum": "What's Changed Runtimes 606 and 607: post-quantum migration updates by @UnArbosFive in #3606 Full Changelog : v607...v608 Runtime 608, built from f07227d and finalized on mainnet…",
+   "sn": [],
+   "kind": "release"
+  },
   {
    "id": "92906f4d09cf76b2",
    "date": "2026-12-31T14:37:52Z",
@@ -227,17 +238,6 @@
    "sum": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
    "sn": [],
    "kind": "media"
-  },
-  {
-   "id": "79f157386c588655",
-   "date": "2026-12-29T19:21:47Z",
-   "cat": "Protocol",
-   "src": "Subtensor releases",
-   "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v604",
-   "title": "Subtensor Runtime 604 released",
-   "sum": "What's Changed grandpa: stop persisting concluded rounds by @loayei97 in #3572 Release train: send a lost devnet or testnet upgrade again by @UnArbosFive in #3579 Benchmarks: show…",
-   "sn": [],
-   "kind": "release"
   },
   {
    "id": "a4385bb6dc4b2db5",
