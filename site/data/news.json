@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T19:51:17Z",
+ "generated": "2026-12-31T01:16:41Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -14,7 +14,7 @@
   {
    "source": "Blockonomi",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Own Your Mind",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 2
+   "stories": 1
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,28 @@
   }
  ],
  "items": [
+  {
+   "id": "811807a9cc56e9e9",
+   "date": "2026-12-31T00:40:18Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/chainalysis-links-bittensor-attacker-to-6-defi-hacks-after-1-78-million-error/?utm_source=rss&utm_medium=rss&utm_campaign=chainalysis-links-bittensor-attacker-to-6-defi-hacks-after-1-78-million-error",
+   "title": "Chainalysis links Bittensor attacker to 6 DeFi hacks after $1.78 million error",
+   "sum": "🕵️ Bittensor hacker's $1.78 million mistake exposes links to 6 DeFi exploits. 💸 $TAO tokens were dumped in under two hours, causing a sharp price drop and netting $12.38 million.…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "024cc1b944a32cd9",
+   "date": "2026-12-30T23:06:52Z",
+   "cat": "Markets",
+   "src": "Blockonomi",
+   "url": "https://blockonomi.com/bittensor-hackers-1-78m-mistake-reveals-ties-to-six-defi-hacks/",
+   "title": "Bittensor Hacker’s $1.78M Mistake Reveals Ties to Six DeFi Hacks",
+   "sum": "TLDR: A $1.78M transfer and coordinated wallet moves linked Bittensor to at least six DeFi hacks, Chainalysis said. The attacker sold 139,204 wTAO in 52 trades in under two hours…",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "041261a673a54b94",
    "date": "2026-12-30T19:34:18Z",
