@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T01:16:41Z",
+ "generated": "2026-12-31T18:03:36Z",
  "sources": [
   {
    "source": "Picked by the weekly check",
@@ -29,7 +29,7 @@
   {
    "source": "Cointelegraph",
    "ok": true,
-   "stories": 2
+   "stories": 3
   },
   {
    "source": "CoinDesk",
@@ -44,7 +44,7 @@
   {
    "source": "The Block",
    "ok": true,
-   "stories": 0
+   "stories": 1
   },
   {
    "source": "Bitcoin.com News",
@@ -54,7 +54,7 @@
   {
    "source": "CoinTurk",
    "ok": true,
-   "stories": 1
+   "stories": 2
   },
   {
    "source": "Subtensor releases",
@@ -68,6 +68,50 @@
   }
  ],
  "items": [
+  {
+   "id": "92906f4d09cf76b2",
+   "date": "2026-12-31T14:37:52Z",
+   "cat": "Protocol",
+   "src": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
+   "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+   "sum": "Bittensor developers had not applied a previously released security fix when attackers exploited a wallet migration flaw to steal TAO.",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "391d0b3fdb85b46a",
+   "date": "2026-12-31T13:33:16Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/bittensor-attacker-linked-to-19-thefts-across-12-chains-39-million-lost/?utm_source=rss&utm_medium=rss&utm_campaign=bittensor-attacker-linked-to-19-thefts-across-12-chains-39-million-lost",
+   "title": "Bittensor attacker linked to 19 thefts across 12 chains, $39 million lost",
+   "sum": "🚨 $39 million stolen from Bittensor moved across 12 blockchains in linked attacks. 🕵️ Experts traced the hacks to 19 incidents with the same patterns, including SynFutures. 🔒 The…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "b59477d16d4418cb",
+   "date": "2026-12-31T13:13:16Z",
+   "cat": "Markets",
+   "src": "CoinTurk",
+   "url": "https://en.coin-turk.com/chainalysis-ties-12-4-million-bittensor-attack-to-string-of-defi-hacks/?utm_source=rss&utm_medium=rss&utm_campaign=chainalysis-ties-12-4-million-bittensor-attack-to-string-of-defi-hacks",
+   "title": "Chainalysis ties $12.4 million Bittensor attack to string of DeFi hacks",
+   "sum": "🛡️ Chainalysis linked the $12.38 million Bittensor hack to attacks on five DeFi projects. 💥 Stolen $TAO funds were traced to wallets involved in previous exploits such as…",
+   "sn": [],
+   "kind": "media"
+  },
+  {
+   "id": "642ed9209d91e874",
+   "date": "2026-12-31T12:40:29Z",
+   "cat": "Markets",
+   "src": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+   "sum": "Arisk traced funds to wallets linked to 19 incidents since September, with proceeds from earlier exploits helping finance subsequent attacks.",
+   "sn": [],
+   "kind": "media"
+  },
   {
    "id": "811807a9cc56e9e9",
    "date": "2026-12-31T00:40:18Z",
