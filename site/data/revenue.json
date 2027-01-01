@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T13:28:04Z",
+ "generated": "2027-01-01T13:56:25Z",
  "as_of": "2026-12-16",
  "currency": "USD",
  "total": {
@@ -21,11 +21,11 @@
  },
  "emissions": {
   "tao_per_day": 3600.0,
-  "tao_usd": 156.42,
+  "tao_usd": 155.27,
   "price_source": "CoinGecko",
-  "annual_value": 205535880,
-  "coverage": 0.3343163247215037,
-  "coverage_onchain": 0.14024801898335224
+  "annual_value": 204024780,
+  "coverage": 0.33679242295960327,
+  "coverage_onchain": 0.14128675938285537
  },
  "history": [
   {
@@ -192,7 +192,7 @@
     8000000,
     10000000
    ],
-   "gamma_run_rate": null,
+   "gamma_run_rate": 1078653,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -229,7 +229,7 @@
     5500000,
     6000000
    ],
-   "gamma_run_rate": null,
+   "gamma_run_rate": 4068,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -266,7 +266,7 @@
     4000000,
     5000000
    ],
-   "gamma_run_rate": null,
+   "gamma_run_rate": 421139,
    "change_30d": null,
    "note": "Range from the late-August index",
    "sources": [
@@ -319,7 +319,7 @@
    "onchain": 2400000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": null,
+   "gamma_run_rate": 234635,
    "change_30d": null,
    "note": "Last 30 days annualized",
    "sources": [
@@ -343,7 +343,7 @@
    "onchain": 1500000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": null,
+   "gamma_run_rate": 3029807,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -430,7 +430,7 @@
    "onchain": 80000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": null,
+   "gamma_run_rate": 23547,
    "change_30d": null,
    "note": "Last 30 days annualized; the team does not publish revenue",
    "sources": [
@@ -496,7 +496,7 @@
  "gamma": {
   "collected": true,
   "in_total": false,
-  "subnets_with_run_rate": 0
+  "subnets_with_run_rate": 6
  },
  "sources": [
   {
