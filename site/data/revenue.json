@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T13:56:25Z",
+ "generated": "2027-01-02T12:37:41Z",
  "as_of": "2026-12-16",
  "currency": "USD",
  "total": {
@@ -21,11 +21,11 @@
  },
  "emissions": {
   "tao_per_day": 3600.0,
-  "tao_usd": 155.27,
+  "tao_usd": 145.02,
   "price_source": "CoinGecko",
-  "annual_value": 204024780,
-  "coverage": 0.33679242295960327,
-  "coverage_onchain": 0.14128675938285537
+  "annual_value": 190556280,
+  "coverage": 0.36059687982993793,
+  "coverage_onchain": 0.15127289428613952
  },
  "history": [
   {
@@ -192,7 +192,7 @@
     8000000,
     10000000
    ],
-   "gamma_run_rate": 1078653,
+   "gamma_run_rate": 1697642,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -229,7 +229,7 @@
     5500000,
     6000000
    ],
-   "gamma_run_rate": 4068,
+   "gamma_run_rate": 7228,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -266,7 +266,7 @@
     4000000,
     5000000
    ],
-   "gamma_run_rate": 421139,
+   "gamma_run_rate": 399007,
    "change_30d": null,
    "note": "Range from the late-August index",
    "sources": [
@@ -319,7 +319,7 @@
    "onchain": 2400000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": 234635,
+   "gamma_run_rate": 267660,
    "change_30d": null,
    "note": "Last 30 days annualized",
    "sources": [
@@ -343,7 +343,7 @@
    "onchain": 1500000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": 3029807,
+   "gamma_run_rate": 2827820,
    "change_30d": null,
    "note": "Last 30 days annualized; self-reported",
    "sources": [
@@ -430,7 +430,7 @@
    "onchain": 80000,
    "estimate": null,
    "estimate_range": null,
-   "gamma_run_rate": 23547,
+   "gamma_run_rate": 24829,
    "change_30d": null,
    "note": "Last 30 days annualized; the team does not publish revenue",
    "sources": [
